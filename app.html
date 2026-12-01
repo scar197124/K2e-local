@@ -788,12 +788,80 @@ html[data-theme="light"][data-household] #app .welcome-copy{
   }
 }
 </style>
+<style>
+
+#app {
+  --preview-surface: color-mix(in srgb,var(--panel2) 68%,var(--panel));
+  --preview-inset: color-mix(in srgb,var(--panel2) 44%,var(--panel));
+  --preview-edge: color-mix(in srgb,var(--accent2) 28%,var(--line));
+}
+#app :is(.topbar,.welcome-panel,.surface-card,.workspace-shell,.workspace-card,.step,.footer) {
+  border:1px solid var(--preview-edge)!important;
+  border-radius:18px!important;
+  background:var(--preview-surface)!important;
+  box-shadow:none!important;
+}
+#app :is(.estimate-top,.workspace-card > header,.field,.metric,.estimate-quality,.estimate-details,.estimate-facts .estimate-fact,.insight,.simple-chart,.preset-note,.home-summary) {
+  background:var(--preview-inset)!important;
+  border-color:var(--preview-edge)!important;
+  box-shadow:none!important;
+}
+#app :is(.topbar,.section-head,.estimate-top,.workspace-header) { color:var(--text); }
+#app :is(.section-kicker,.brand-kicker) { color:var(--muted); }
+#app .step.active { border-color:var(--accent2)!important; }
+#app .footer { margin-top:16px; padding:12px 16px; text-align:center; }
+#app .welcome-panel { overflow:hidden; }
+#app #homeChoices [data-home="apartment"] { --choice-tone:var(--home-apartment); }
+#app #homeChoices [data-home="townhome"] { --choice-tone:var(--home-townhouse); }
+#app #homeChoices [data-home="house"] { --choice-tone:var(--home-house); }
+#app #homeChoices [data-home="custom"] { --choice-tone:var(--home-custom); }
+#app #homeChoices .choice {
+  border:1px solid color-mix(in srgb,var(--choice-tone) 70%,var(--line))!important;
+  border-radius:14px!important;
+  background:var(--preview-inset)!important;
+  box-shadow:none!important;
+}
+#app #homeChoices .choice strong { display:flex; align-items:center; gap:8px; }
+#app #homeChoices .home-type-icon {
+  width:24px;
+  height:24px;
+  flex:none;
+  fill:none;
+  stroke:var(--choice-tone);
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#app .preview-wordmark { width:clamp(112px,16vw,170px); height:auto; flex:none; overflow:visible; }
+#app .wordmark-letters { stroke:var(--text); }
+#app .wordmark-crossing { stroke:var(--preview-surface); stroke-width:13px; }
+#app .wordmark-accent { stroke:color-mix(in srgb,var(--accent2) 72%,var(--text)); }
+
+#app #homeChoices .choice:is(:hover,:focus-visible,.selected) {
+  background:color-mix(in srgb,var(--choice-tone) 13%,var(--preview-inset))!important;
+  border-color:var(--choice-tone)!important;
+}
+#app #homeChoices .choice.selected strong::after { content:" ✓"; }
+
+</style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="preview-icon-apartment" viewBox="0 0 24 24"><path d="M5 21V3h14v18M3 21h18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1m-4 6v-3h2v3"/></symbol>
+<symbol id="preview-icon-townhome" viewBox="0 0 24 24"><path d="m2 11 5-5 5 5 5-5 5 5M4 10v10h16V10M12 11v9M7 20v-5h2v5m6 0v-5h2v5"/></symbol>
+<symbol id="preview-icon-house" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v11h14V10m-9 11v-7h4v7"/></symbol>
+<symbol id="preview-icon-custom" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-6 2v4"/></symbol>
+</svg>
 <div class="app" id="app">
 <header class="topbar">
   <div class="brand-block">
-    <img id="brandLogo" class="brand-logo" src="./assets/k2e-logo-horizontal-dark.png" alt="K2E Local — Kilowatts to Efficiency">
+    <svg class="brand-logo preview-wordmark" viewBox="0 0 190 70" role="img" aria-label="K2E Local — Kilowatts to Efficiency">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+        <path class="wordmark-letters" d="M17 59V11 M50 11L24 35L53 59 M175 11H133V59H175 M133 35H165"/>
+        <path class="wordmark-crossing" d="M52 23C62 7 84 6 94 17C104 29 88 39 78 47L64 59H133"/>
+        <path class="wordmark-accent" d="M52 23C62 7 84 6 94 17C104 29 88 39 78 47L64 59H133"/>
+      </g>
+    </svg>
     <div class="brand-copy">
       <span class="brand-kicker">Private household planner</span>
       <p>Simple setup. Private estimates. Deeper tools only when you want them.</p>
@@ -1009,7 +1077,7 @@ function save(){localStorage.setItem('k2e-v2-state',JSON.stringify(state));queue
 function money(v){return new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(v||0)}
 function monthly(d,days=Number(state.days)||30){return (Number(d.w)||0)*(Number(d.h)||0)*(Number(d.q)||1)*((Number(d.d)||100)/100)/1000*days}
 function total(){return state.devices.reduce((s,d)=>s+monthly(d),0)}
-function setTheme(theme){state.theme=theme;document.documentElement.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'Light mode':'Dark mode';if(brandLogo)brandLogo.src=theme==='dark'?'./assets/k2e-logo-horizontal-dark.png':'./assets/k2e-logo-horizontal-light.png';save()}
+function setTheme(theme){state.theme=theme;document.documentElement.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'Light mode':'Dark mode';save()}
 function updateShellClock(){if(!shellClock)return;const now=new Date();const date=now.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'});const time=now.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});shellClock.textContent=`${date} · ${time}`}
 function setSidebarActive(key){document.querySelectorAll('.sidebar-link').forEach(btn=>{const match=(btn.dataset.shellNav&&btn.dataset.shellNav===key)||(btn.dataset.shellTool&&btn.dataset.shellTool===key);btn.classList.toggle('active',!!match)})}
 function goToSetupStep(step){setStep(step);document.querySelector('.setup-panel').scrollIntoView({behavior:'smooth',block:'start'});setSidebarActive(step===1?'setup':'estimate')}
@@ -1039,7 +1107,7 @@ function chooseHome(id){
 }
 function setBedrooms(value){const wasPreset=isUntouchedPreset(),next=Number(value)||0;state.bedrooms=next?Math.max(1,Math.min(bedroomLimit(state.home),next)):0;if(wasPreset)state.devices=seedDevices(state.home);else if(state.home!=='custom'){const lights=state.devices.find(d=>d.name==='Lights');if(lights)lights.q=lightCount()}save();render()}
 function setStep(n){state.step=Math.max(1,Math.min(2,n));save();document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',Number(x.dataset.screen)===state.step));document.querySelectorAll('.step').forEach(x=>x.classList.toggle('active',Number(x.dataset.step)===state.step));setSidebarActive(state.step===1?'setup':'estimate')}
-function renderHome(){homeChoices.innerHTML=presets.map(p=>{const selected=state.home===p.id;return `<button class="choice ${selected?'selected':''}" data-home="${p.id}" type="button" aria-pressed="${selected}" aria-label="${p.name} home preset${selected?', selected':''}"><strong>${p.name}</strong><span>${p.desc}</span></button>`}).join('')}
+function renderHome(){homeChoices.innerHTML=presets.map(p=>{const selected=state.home===p.id;return `<button class="choice ${selected?'selected':''}" data-home="${p.id}" type="button" aria-pressed="${selected}" aria-label="${p.name} home preset${selected?', selected':''}"><strong><svg class="home-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#preview-icon-${p.id}"></use></svg>${p.name}</strong><span>${p.desc}</span></button>`}).join('')}
 function sorted(){return [...state.devices].map(d=>({...d,kwh:monthly(d)})).sort((a,b)=>b.kwh-a.kwh)}
 function renderBars(id){const list=sorted(),max=Math.max(1,...list.map(x=>x.kwh)),limit=id==='simpleBars'?5:8;document.getElementById(id).innerHTML=list.length?list.slice(0,limit).map(d=>`<div class="bar-row"><span>${d.name}</span><div class="track" aria-label="${d.name}: ${d.kwh.toFixed(1)} kilowatt-hours"><div class="fill" style="width:${Math.max(3,d.kwh/max*100)}%"></div></div><strong>${d.kwh.toFixed(1)} kWh</strong></div>`).join(''):'<p class="help">Add devices to see the biggest energy users.</p>'}
 function renderCoreSummary(){const kwh=total(),cost=kwh*(Number(state.rate)||0),list=sorted(),days=Math.max(1,Number(state.days)||30);monthlyKwh.textContent=`${kwh.toFixed(1)} kWh`;monthlyCost.textContent=money(cost);dailyUsage.textContent=`${(kwh/days).toFixed(1)} kWh`;dailyCost.textContent=money(cost/days);topShare.textContent=list.length&&kwh?`${Math.round((list[0].kwh/kwh)*100)}%`:'0%';rateDisplay.textContent=`${money(state.rate)}/kWh`;return{kwh,cost,list,days}}
@@ -1146,7 +1214,7 @@ function render(){
  homeSummary.innerHTML=isCustom?`<strong>Custom household</strong> · ${state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'sleeping rooms optional'} · ${state.people?`${state.people} ${state.people===1?'person':'people'}`:'people optional'} · ${state.devices.length} device${state.devices.length===1?'':'s'} modeled.`:state.home?`<strong>${homeName(state.home)}</strong> · ${state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'choose sleeping rooms'} · ${state.people?`${state.people} ${state.people===1?'person':'people'}`:'choose people'}.`:'<strong>No preset selected.</strong> Choose Apartment, Townhouse, House, or Custom to begin.';
  presetNote.innerHTML=isCustom?(state.devices.length?'<strong>Custom household</strong><span>Your devices are kept when you switch home types. Add or edit them in Device Controls.</span>':'<strong>Start with your first device</strong><span>Sleeping rooms and people are optional. Add a device to see your estimate change.</span><button class="primary" id="customAddFirstDevice" type="button">+ Add your first device</button>'):state.home?`<strong>Recommended setup ready</strong><span>${state.devices.length} common devices included. Fine-tune them anytime in Device Controls.</span>`:'<strong>Home presets are optional</strong><span>Choose one for common devices, or build your household manually.</span>';
  setStep(state.step||1);renderHome();renderTable();renderBars('simpleBars');renderBars('advancedBars');renderSavings();
- const coreSummary=renderCoreSummary(),kwh=coreSummary.kwh,cost=coreSummary.cost,list=coreSummary.list;deviceCount.textContent=`${state.devices.length} device${state.devices.length===1?'':'s'}`;deviceTabCount.textContent=state.devices.length;
+ const coreSummary=renderCoreSummary(),kwh=coreSummary.kwh,cost=coreSummary.cost,list=coreSummary.list;deviceCount.textContent=`${state.devices.length} device${state.devices.length===1?'':'s'}`;const tabCount=document.getElementById('deviceTabCount');if(tabCount)tabCount.textContent=state.devices.length;
  const climateLoads=list.filter(d=>/air conditioner|space heater|heat pump|furnace/i.test(d.name));
  const plugLoads=list.filter(d=>/tv|playstation|game console|soundbar|streaming box|desktop|laptop|monitor|printer|charger|smart speaker/i.test(d.name));
  const lightLoads=list.filter(d=>/light/i.test(d.name));
