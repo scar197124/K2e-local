@@ -844,6 +844,71 @@ html[data-theme="light"][data-household] #app .welcome-copy{
 #app #homeChoices .choice.selected strong::after { content:" ✓"; }
 
 </style>
+<style>
+
+#app .preview-wordmark { width:clamp(110px,14vw,150px); filter:drop-shadow(0 3px 3px #0005); }
+#app .preview-trust { letter-spacing:.01em; }
+#app .preview-trust span { margin-inline:3px; }
+#app .topbar-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; }
+#app .topbar-actions :is(#shellClock,#themeBtn,#globalReset) { border-width:2px!important; }
+#app .topbar-actions #shellClock { margin:0; }
+#app .preview-artwork { position:relative; width:100%; min-width:0; align-self:center; isolation:isolate; }
+#app .preview-lighting {
+ position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
+ background:
+ radial-gradient(ellipse 7% 15% at 15% 55%,var(--scene-glow),transparent 94%),
+ radial-gradient(ellipse 8% 15% at 95% 55%,var(--scene-glow),transparent 96%),
+ radial-gradient(ellipse 11% 9% at 68% 66%,var(--scene-glow),transparent 92%),
+ radial-gradient(ellipse 17% 8% at 49% 72%,var(--scene-haze),transparent 97%),
+ radial-gradient(ellipse 14% 8% at 84% 79%,var(--scene-haze),transparent 96%),
+ radial-gradient(ellipse 13% 5% at 26% 88%,var(--scene-haze),transparent 97%),
+ radial-gradient(ellipse 12% 7% at 55% 88%,var(--scene-haze),transparent 96%);
+ opacity:0; transition:opacity .2s ease;
+}
+html[data-household="apartment"] #app .preview-artwork { --scene-color:#4fd1c5; }
+html[data-household="townhome"] #app .preview-artwork { --scene-color:#f6b84a; }
+html[data-household="house"] #app .preview-artwork { --scene-color:#b794f4; }
+html[data-household="custom"] #app .preview-artwork { --scene-color:#ff7da8; }
+html[data-household] #app .preview-lighting {
+ --scene-glow:color-mix(in srgb,var(--scene-color) 52%, transparent);
+ --scene-haze:color-mix(in srgb,var(--scene-color) 30%, transparent);
+ opacity:1;
+}
+@media(max-width:760px) {
+ #app .topbar .brand-copy { display:block!important; }
+ #app .topbar .preview-trust { font-size:11px!important; }
+ #app .topbar-actions { justify-content:flex-start; }
+ #app .topbar-actions #shellClock { display:inline-flex!important; font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) { #app .preview-lighting { transition:none; } }
+
+
+/* Keep the compact header and complete artwork usable on rotated phones. */
+@media (max-width:760px), (orientation:landscape) and (max-height:600px) and (max-width:1024px) {
+  #app .topbar { position:static; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:12px; }
+  #app .topbar .brand-block { grid-column:1; grid-row:1; gap:10px; }
+  #app .topbar .brand-copy { display:block!important; min-width:0; }
+  #app .topbar .brand-kicker { font-size:11px!important; }
+  #app .topbar .preview-trust { font-size:11px!important; overflow-wrap:anywhere; }
+  #app .topbar .preview-wordmark { width:clamp(84px,23vw,120px); }
+  #app .topbar .topbar-right { display:contents!important; }
+  #app .topbar .topbar-actions { grid-column:1; grid-row:2; min-width:0; justify-content:flex-start; flex-wrap:wrap; gap:6px; }
+  #app .topbar-actions :is(#themeBtn,#globalReset) { min-height:44px; font-size:12px; }
+  #app .topbar-actions #shellClock { display:inline-flex!important; min-height:36px; max-width:100%; white-space:normal; font-size:11px; }
+  #app > .overview-grid { width:100%; margin:10px 0; }
+  #app > .overview-grid .welcome-panel { display:block; }
+  #app > .overview-grid .welcome-copy { display:none; }
+  #app > .overview-grid .preview-artwork { margin-inline:auto; }
+  #app #homeChoices.choice-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:640px) and (max-width:1024px) {
+  #app .topbar { grid-template-columns:minmax(0,1fr) auto; }
+  #app .topbar .brand-block { grid-column:1; grid-row:1; }
+  #app .topbar .topbar-actions { grid-column:2; grid-row:1; }
+  #app > .overview-grid .preview-artwork { width:min(100%,640px,82svh); }
+}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -855,21 +920,33 @@ html[data-theme="light"][data-household] #app .welcome-copy{
 <div class="app" id="app">
 <header class="topbar">
   <div class="brand-block">
-    <svg class="brand-logo preview-wordmark" viewBox="0 0 190 70" role="img" aria-label="K2E Local — Kilowatts to Efficiency">
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
-        <path class="wordmark-letters" d="M17 59V11 M50 11L24 35L53 59 M175 11H133V59H175 M133 35H165"/>
-        <path class="wordmark-crossing" d="M52 23C62 7 84 6 94 17C104 29 88 39 78 47L64 59H133"/>
-        <path class="wordmark-accent" d="M52 23C62 7 84 6 94 17C104 29 88 39 78 47L64 59H133"/>
-      </g>
-    </svg>
+    <svg class="brand-logo preview-wordmark" viewBox="0 0 190 76" role="img" aria-label="K2E Local — Kilowatts to Efficiency">
+  <defs>
+    <linearGradient id="logo-metal" x2="0%" y2="100%">
+      <stop stop-color="#f5fdff"/><stop offset=".48" stop-color="#b9dbea"/><stop offset="1" stop-color="#6a95ae"/>
+    </linearGradient>
+    <linearGradient id="logo-electric" x2="0%" y2="100%">
+      <stop stop-color="#ccfff9"/><stop offset=".38" stop-color="#61eadb"/><stop offset="1" stop-color="#25a2c8"/>
+    </linearGradient>
+    <path id="logo-letters" d="M17 59V11 M50 11L24 35L53 59 M175 11H133V59H175 M133 35H165"/>
+    <path id="logo-two" d="M52 23C62 7 84 6 94 17C104 29 88 39 78 47L64 59H133"/>
+  </defs>
+  <g fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(2 4)" stroke="#254559"><use href="#logo-letters"/><use href="#logo-two"/></g>
+    <use href="#logo-letters" stroke="url(#logo-metal)"/>
+    <use href="#logo-two" class="wordmark-crossing"/>
+    <use href="#logo-two" stroke="url(#logo-electric)"/>
+  </g>
+</svg>
     <div class="brand-copy">
       <span class="brand-kicker">Private household planner</span>
-      <p>Simple setup. Private estimates. Deeper tools only when you want them.</p>
+      <p class="preview-trust">Qantrae <span>·</span> Local only <span>·</span> No account</p>
     </div>
   </div>
   <div class="topbar-right">
-    <div class="topbar-status"><div class="trust-strip" aria-label="Privacy status"><span class="status-pill qantrae-status">Qantrae · Local only</span><span class="status-pill">No account</span><span class="status-pill">Private by design</span></div><div class="status-pill" id="shellClock" aria-live="polite"></div></div>
+
     <div class="topbar-actions">
+      <div class="status-pill" id="shellClock" aria-live="polite"></div>
       <button class="ghost" id="themeBtn" type="button">Light mode</button>
       <button class="ghost" id="globalReset" type="button" title="Clear this household and start again">Start over</button>
     </div>
@@ -888,7 +965,7 @@ html[data-theme="light"][data-household] #app .welcome-copy{
         <span>Advanced tools when needed</span>
       </div>
     </div>
-    <img id="internalArtwork" class="hero-artwork" src="./assets/k2e-internal-home-default-wide.png?v=wide1" alt="Full energy-efficient home scene with a car, driveway and garden" width="1672" height="941">
+    <div class="preview-artwork"><img id="internalArtwork" class="hero-artwork" src="./assets/k2e-internal-home-default-wide.png?v=wide1" alt="Full energy-efficient home scene with a car, driveway and garden" width="1672" height="941"><span class="preview-lighting" aria-hidden="true"></span></div>
   </div>
 </section>
 
