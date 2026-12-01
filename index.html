@@ -243,6 +243,10 @@ header{padding:10px 0 8px}
 /* Keep the phone landing page focused on the two entry choices. */
 @media(max-width:860px){.hero-shell .hero-visual{display:none}.hero-shell{grid-template-columns:minmax(0,1fr);min-height:0}}
 </style>
+<style>
+.brand .landing-wordmark { display:block; width:clamp(104px,16vw,150px); height:auto; filter:drop-shadow(0 3px 3px #0005); }
+.landing-wordmark-crossing { stroke:var(--glass-strong); stroke-width:13px; }
+</style>
 </head>
 <body>
 <div class="desktop-exact-home" aria-label="K2E Local desktop home">
@@ -258,7 +262,24 @@ header{padding:10px 0 8px}
 <a class="skip" href="#home">Skip to K2E Local</a>
 <header>
   <div class="site header-inner">
-    <a class="brand" href="#home" aria-label="K2E Local home"><img id="landingBrandLogo" src="./assets/k2e-logo-horizontal-dark.png" alt="K2E Local — Kilowatts to Efficiency"></a>
+    <a class="brand" href="#home" aria-label="K2E Local home"><svg class="landing-wordmark" viewBox="0 0 190 76" role="img" aria-label="K2E Local — Kilowatts to Efficiency">
+  <defs>
+    <linearGradient id="logo-metal" x2="0%" y2="100%">
+      <stop stop-color="#f5fdff"/><stop offset=".48" stop-color="#b9dbea"/><stop offset="1" stop-color="#6a95ae"/>
+    </linearGradient>
+    <linearGradient id="logo-electric" x2="0%" y2="100%">
+      <stop stop-color="#ccfff9"/><stop offset=".38" stop-color="#61eadb"/><stop offset="1" stop-color="#25a2c8"/>
+    </linearGradient>
+    <path id="logo-letters" d="M17 59V11 M50 11L24 35L53 59 M175 11H133V59H175 M133 35H165"/>
+    <path id="logo-two" d="M52 23C62 7 84 6 94 17C104 29 88 39 78 47L64 59H133"/>
+  </defs>
+  <g fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(2 4)" stroke="#254559"><use href="#logo-letters"/><use href="#logo-two"/></g>
+    <use href="#logo-letters" stroke="url(#logo-metal)"/>
+    <use href="#logo-two" class="landing-wordmark-crossing"/>
+    <use href="#logo-two" stroke="url(#logo-electric)"/>
+  </g>
+</svg></a>
     <nav class="main-nav" aria-label="Landing page"><a class="active" href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#community">Community</a><a href="./app.html#privacy">About &amp; Privacy</a></nav>
     <div class="header-actions" aria-label="Privacy and display controls">
       <span class="status-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Runs locally</span>
@@ -300,7 +321,7 @@ header{padding:10px 0 8px}
   const root=document.documentElement;
   const btn=document.getElementById('themeBtn');
   const label=btn.querySelector('.theme-label');
-  const icon=document.getElementById('themeIcon'); const brandLogo=document.getElementById('landingBrandLogo');
+  const icon=document.getElementById('themeIcon');
   function readState(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
   function applyTheme(theme,persist){
     const next=theme==='light'?'light':'dark';
@@ -309,7 +330,7 @@ header{padding:10px 0 8px}
     btn.setAttribute('aria-label',next==='dark'?'Switch to light theme':'Switch to dark theme');
     label.textContent=next==='dark'?'Light':'Dark';
     icon.innerHTML=next==='dark'?'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>';
-    if(brandLogo)brandLogo.src=next==='dark'?'./assets/k2e-logo-horizontal-dark.png':'./assets/k2e-logo-horizontal-light.png'; document.querySelector('meta[name="theme-color"]').setAttribute('content',next==='dark'?'#081423':'#eef6fb');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content',next==='dark'?'#081423':'#eef6fb');
     if(persist){const state=readState();state.theme=next;try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
   }
   const saved=readState().theme;

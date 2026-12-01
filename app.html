@@ -905,9 +905,13 @@ html[data-household] #app .preview-lighting {
   #app .topbar { grid-template-columns:minmax(0,1fr) auto; }
   #app .topbar .brand-block { grid-column:1; grid-row:1; }
   #app .topbar .topbar-actions { grid-column:2; grid-row:1; }
-  #app > .overview-grid .preview-artwork { width:min(100%,640px,82svh); }
 }
 
+</style>
+<style>
+@media (orientation:landscape) and (max-height:600px) and (max-width:1024px) {
+  #app > .overview-grid { width:min(100%,640px,148svh); margin-inline:auto; }
+}
 </style>
 </head>
 <body>
