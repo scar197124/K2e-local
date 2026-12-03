@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const labels={pulse:'Home Pulse',whatif:'What-If',missions:'Missions',advisor:'Advisor',timeline:'Timeline',smart:'Smart Hub',forecast:'Forecast',goals:'Goals',devices:'Devices'};
+const labels={pulse:'Home Pulse',whatif:'What-If',missions:'Missions',advisor:'K2E Advisor',timeline:'Timeline',smart:'Smart Hub',forecast:'Forecast',goals:'Goals',devices:'Devices'};
 const goal=()=>{try{return JSON.parse(localStorage.getItem('k2e-v2-goal')||'null')}catch{return null}};
 function tidy(){
   document.querySelectorAll('[data-adv-tab]').forEach(b=>{const k=b.dataset.advTab;if(labels[k])b.textContent=labels[k]});
@@ -24,7 +24,9 @@ function context(){
     let text='This view uses the same local household model as the rest of K2E.';
     if(g&&key!=='goals')text+=` Active goal: $${Number(g.target||0).toFixed(0)}/month.`;
     box.innerHTML=`<div><strong>Shared household context</strong><span>${text}</span></div>`;
-    body.prepend(box);
+    const recommendation = body.querySelector('[aria-labelledby="advisorReviewTitle"]');
+    if (recommendation) recommendation.after(box);
+    else body.prepend(box);
   });
 }
 

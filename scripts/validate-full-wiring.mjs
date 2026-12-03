@@ -12,7 +12,8 @@ req(app.includes("rateDisplay.textContent=`${money(state.rate)}/kWh`"),'Rate Use
 for(const f of files){const x=fs.readFileSync(f,'utf8');req(x.includes("k2e-v2-state"),`${f} does not read shared household state`)}
 const pulse=fs.readFileSync('assets/k2e-evolution-rc38.js','utf8');
 req(app.includes('monthlyCost.textContent=money(cost)'), 'Estimate Snapshot monthly cost is not wired');
-req(pulse.includes('review.dataset.device=m.top?.id') && app.includes('input[data-key="h"]'), 'Home Pulse runtime action is not wired');
+req(pulse.includes('review.dataset.device=m.top?.id') && app.includes('advisorDeviceId = event.currentTarget.dataset.device'), 'Home Pulse Advisor handoff is not wired');
+req(app.includes('reviewDevice.dataset.device') && app.includes('reviewDevice.dataset.field'), 'Advisor device review is not wired');
 req(!pulse.includes('id="pulseCost"'), 'Monthly cost is duplicated in Home Pulse');
 req(pulse.includes('<h2>Compare a change</h2>'), 'What-If comparison heading is missing');
 req(fs.readFileSync('assets/k2e-forecast-rc40.js','utf8').includes('forecastBill.textContent=money(m.forecastCost)'),'Forecast projected bill is not wired');

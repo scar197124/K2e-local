@@ -12,6 +12,13 @@ K2E Local is a local-first household energy simulator for planning electricity u
 
 **Local-first · Offline-capable · No account required**
 
+## How to use K2E
+
+1. **Set up your home.** Choose Apartment, Townhouse, House, or Custom. Enter the household details and electricity rate you know.
+2. **Review your estimate.** Check the modeled monthly electricity use and cost.
+3. **Open Home Pulse.** See which device has the largest modeled load and choose **Review in K2E Advisor**.
+4. **Check that device.** K2E Advisor shows the estimated monthly use and cost, explains its share of household usage, and opens the relevant field in Device Controls. If a freezer is modeled at 24 hours/day, for example, the Advisor takes you to its duty cycle so you can check how much of that time it draws the entered wattage.
+
 ## What it does
 
 - Models household devices and electricity use
