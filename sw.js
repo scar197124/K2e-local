@@ -1,4 +1,4 @@
-const CACHE_NAME = 'k2e-local-v2.0.0-rc.45-landscape-artwork-20261202';
+const CACHE_NAME = 'k2e-local-v2.0.0-rc.45-landscape-soft-fill-20261203';
 const APP_SHELL = [
   './','./index.html','./app.html','./manifest.json','./robots.txt','./sitemap.xml',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
