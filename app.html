@@ -696,7 +696,12 @@ html[data-theme="light"][data-household] #app .welcome-copy{
 .always-devices col:last-child { width: min(8rem, 45%); }
 .always-devices :is(th, td) { padding: 6px; text-align: left; overflow-wrap: anywhere; }
 .always-devices :is(th, td):last-child { text-align: right; }
-.always-devices tbody th { font-weight: normal; }
+.always-devices tbody th {
+  position:static;
+  z-index:auto;
+  background:transparent;
+  font-weight:normal;
+}
 .always-devices :is(thead, tfoot) :is(th, td) { position: sticky; background: var(--panel); }
 .always-devices thead th { top: 0; border-bottom: 1px solid var(--insight-border-color); }
 .always-devices tfoot :is(th, td) { bottom: 0; border-top: 1px solid var(--insight-border-color); font-weight: bold; }
@@ -942,6 +947,269 @@ html[data-household] #app .preview-lighting {
 }
 
 </style>
+<style>
+#app {
+  --frame-tone:var(--panel);
+  --inner-tone:var(--panel3);
+  --entry-tone:color-mix(in srgb,var(--panel) 82%,var(--bg));
+  --card-edge:color-mix(in srgb,var(--line2) 68%,var(--panel));
+  --card-accent:var(--household-accent,var(--accent2));
+}
+#app :is(.workspace-shell,.workspace-card,.privacy-card) {
+  background:var(--frame-tone)!important;
+  border-color:var(--card-edge)!important;
+}
+#app :is(.workspace-card > header,.estimate-top) {
+  background:var(--frame-tone)!important;
+  border-color:var(--card-edge)!important;
+}
+#app :is(.setup-panel,.workspace-shell) :is(
+  .field,.home-summary,.preset-note,.savings-card,.evolution-metric,
+  .advisor-summary,.guidance-card,.pulse-card,.pulse-score,.smart-scenario-card,
+  .smart-impact-card,.smart-summary,.rc42-card,.rc43-summary-item,.rc44-card,
+  .timeline-summary,.backup-panel,.smart-connect-panel,.lab-card
+) {
+  background:var(--inner-tone)!important;
+  border-color:var(--card-edge)!important;
+}
+#app .setup-panel .field:focus-within {
+  border-color:var(--card-accent)!important;
+}
+#app .setup-panel .field :is(input,select) {
+  background:var(--entry-tone);
+  border-color:var(--card-edge);
+}
+#app .estimate-panel .metric:has(#monthlyCost),
+#app .workspace-shell :is(.pulse-action,.guidance-next,.rc42-priority) {
+  background:color-mix(in srgb,var(--card-accent) 13%,var(--inner-tone))!important;
+  border-color:color-mix(in srgb,var(--card-accent) 56%,var(--card-edge))!important;
+}
+#app .main-grid > .surface-card {
+  background:var(--frame-tone)!important;
+  border-color:color-mix(in srgb,var(--line2) 70%,var(--panel))!important;
+}
+#app .estimate-panel .estimate-top {
+  background:var(--frame-tone)!important;
+}
+#app .estimate-panel :is(.metric,.estimate-quality,.estimate-details,.estimate-fact,.simple-chart) {
+  background:var(--inner-tone)!important;
+}
+#app .estimate-panel .insight {
+  --callout-tone:var(--household-accent,var(--accent2));
+  display:grid;
+  gap:5px;
+  padding:12px 14px;
+  border:1px solid color-mix(in srgb,var(--callout-tone) 54%,var(--line))!important;
+  border-inline-start:4px solid var(--callout-tone)!important;
+  border-radius:12px;
+  background:color-mix(in srgb,var(--callout-tone) 12%,var(--panel))!important;
+}
+#app .estimate-panel .insight strong { color:var(--text); font-size:1rem; }
+#app .estimate-panel .insight span { display:block; line-height:1.45; }
+</style>
+<style>
+/* Use the same visual hierarchy inside scrollable workspaces and result cards. */
+#app {
+  --energy-card:color-mix(in srgb,#28baca 22%,var(--panel3));
+  --cost-card:color-mix(in srgb,#edb455 25%,var(--panel3));
+  --review-card:color-mix(in srgb,var(--card-accent) 21%,var(--panel3));
+  --scroll-surface:color-mix(in srgb,var(--bg) 62%,var(--panel));
+}
+#app .estimate-panel :is(.metric:has(#monthlyKwh),.fact-daily) {
+  background:var(--energy-card)!important;
+}
+#app .estimate-panel :is(.metric:has(#monthlyCost),.fact-cost) {
+  background:var(--cost-card)!important;
+  border-color:color-mix(in srgb,#edb455 55%,var(--card-edge))!important;
+}
+#app .estimate-panel .simple-chart,
+#app .setup-panel :is(.insight-hero,.always-devices,.review-devices),
+#app .workspace-shell :is(.pulse-hero,.rc42-hero,.rc44-goal-hero) {
+  background:var(--review-card)!important;
+  border-color:var(--card-accent)!important;
+}
+#app :is(.estimate-panel,.setup-panel,.workspace-shell) :is(
+  .bar-row,.insight-tile,.review-item,.mini,.feature-option,.rc42-device,
+  .rc42-kpi,.rc44-kpi,.rc44-plan-item
+) {
+  background:var(--inner-tone)!important;
+  border:1px solid var(--card-edge);
+}
+#app .estimate-panel .bar-row { padding:6px 8px; border-radius:9px; }
+#app :is(.scroll-body,.always-devices-scroll,.workspace-card .table-wrap) {
+  background:var(--scroll-surface)!important;
+  scrollbar-color:var(--card-accent) var(--scroll-surface);
+}
+#app :is(.always-devices-scroll,.workspace-card .table-wrap) {
+  border-color:var(--card-edge)!important;
+}
+#app :is(.workspace-card .table-wrap,.always-devices-scroll) :is(thead,tfoot) {
+  background:var(--review-card)!important;
+}
+#app :is(.workspace-card .table-wrap,.always-devices-scroll) tbody tr {
+  background:var(--inner-tone)!important;
+}
+#app :is(.workspace-card .table-wrap,.always-devices-scroll) tbody tr:nth-child(even) {
+  background:var(--preview-inset)!important;
+}
+#app .workspace-card .scroll-body :is(.field,.device-toggle,.advisor-message,.utility-rate-review) {
+  background:var(--inner-tone)!important;
+  border-color:var(--card-edge)!important;
+}
+</style>
+<style>
+#app .estimate-metrics .metric { container-type:inline-size; }
+#app .estimate-metrics .metric strong {
+  white-space:nowrap;
+  overflow-wrap:normal;
+  font-size:clamp(12px,15cqi,32px)!important;
+  font-variant-numeric:tabular-nums;
+}
+#app .workspace-shell :is(.forecast-grid > div,.health-strip > div,.forecast-note,.forecast-story,.timeline-row,.timeline-empty,.timeline-trend,.mission-item) {
+  background:var(--inner-tone)!important;
+  border:1px solid color-mix(in srgb,var(--card-accent) 50%,var(--card-edge))!important;
+  border-radius:12px;
+}
+#app .workspace-shell :is(.forecast-grid > div,.health-strip > div):has(strong),
+#app .estimate-panel .metric {
+  border-color:color-mix(in srgb,var(--card-accent) 43%,var(--card-edge))!important;
+}
+#app .workspace-shell :is(.forecast-grid > div,.health-strip > div):is(:focus-within,:hover) {
+  border-color:var(--card-accent)!important;
+}
+#app .estimate-panel .estimate-details {
+  border:1px solid var(--card-edge)!important;
+  padding:8px 10px;
+}
+#app .estimate-panel .bar-row {
+  border-color:color-mix(in srgb,var(--card-accent) 38%,var(--card-edge))!important;
+}
+#app .adv-section:not([data-adv-section="devices"]) .scroll-body {
+  padding-bottom:36px!important;
+  scroll-padding-bottom:36px;
+}
+#app .workspace-card.has-scroll-more::after {
+  background:linear-gradient(transparent,var(--scroll-surface) 72%)!important;
+}
+</style>
+<style id="unified-household-borders">
+#app {
+  --household-edge:color-mix(in srgb,var(--household-accent,var(--accent2)) 76%,var(--line));
+  --household-header:color-mix(in srgb,var(--household-accent,var(--accent2)) 13%,var(--panel));
+}
+#app :is(.workspace-header,.estimate-top,.setup-panel .section-head,.workspace-card > header,.savings-head,.simple-chart-head,#alwaysDevicesTitle,.privacy-card > summary) {
+  padding:10px 12px;
+  border:1px solid var(--household-edge);
+  border-radius:12px;
+  background:var(--household-header)!important;
+}
+#app .estimate-top { margin:12px 12px 0; }
+#app .workspace-card > header { margin:8px 8px 0; }
+#app :is(.savings-head,.simple-chart-head,#alwaysDevicesTitle) { margin-bottom:8px; }
+#app .workspace-header { padding:12px; }
+#app .scroll-body { scroll-margin-block:8px; }
+@layer household-border-colors {
+html[data-household] #app#app,
+html[data-household] #app#app *,
+html[data-household] #app#app *::before,
+html[data-household] #app#app *::after {
+  border-color:var(--household-edge)!important;
+  outline-color:var(--household-accent)!important;
+}
+html[data-household] #app#app .choice.selected,
+html[data-household] #app#app .insight {
+  border-inline-start-color:var(--household-accent)!important;
+}
+}
+html[data-household] #app :is(.scroll-body,.table-wrap,.always-devices-scroll) {
+  scrollbar-color:var(--household-accent) var(--scroll-surface);
+}
+</style>
+<style>
+html[data-theme="dark"] #app { --muted:#c6d8e7; --text:#f7fbff; }
+html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
+#app :is(.welcome-copy > p,.section-head p,.estimate-top p,.workspace-header p,
+         .workspace-card > header p,.help,.field-hint,.choice span,.metric > span,
+         .estimate-fact > span,.insight > span,.estimate-quality > span,
+         .simple-chart-head p,.rate-source,.rate-meta,.always-devices p,.footer) {
+  color:var(--muted)!important;
+}
+#app :is(input,textarea)::placeholder { color:var(--muted); opacity:1; }
+#app .always-devices { --always-cost-column:min(8rem,45%); }
+#app .always-devices-scroll { margin-top:0; }
+#app .always-devices col:last-child { width:var(--always-cost-column); }
+#app .always-devices-labels {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--always-cost-column);
+  flex:none;
+  overflow:hidden;
+  scrollbar-gutter:stable;
+  margin-top:6px;
+  border-bottom:1px solid var(--household-edge);
+  background:var(--household-header);
+  color:var(--text);
+  font-size:.85rem;
+  font-weight:750;
+}
+#app .always-devices-labels span { padding:6px; text-align:left; }
+#app .always-devices-labels span:last-child { text-align:right; }
+#app .always-devices-semantic-head {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+</style>
+<style>
+#app .always-devices-scroll {
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;
+}
+#app .always-devices-total {
+  flex:none;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:4px 6px;
+  border-top:1px solid var(--household-edge);
+  color:var(--text);
+  font-size:.85rem;
+}
+@media (max-width:760px), (orientation:landscape) and (max-height:600px) and (max-width:1024px) {
+  #app .setup-panel .always-devices:not([hidden]) { block-size:auto; }
+  #app #alwaysDevicesDetails:not([hidden]) { flex:none; }
+  #app .always-devices-scroll { flex:none; block-size:3.75rem; }
+  #app .always-devices-scroll tbody tr { height:2.125rem; }
+}
+</style>
+<style>
+.compact-device-label { display:none; }
+@media (max-width:760px), (orientation:landscape) and (max-height:600px) and (max-width:1024px) {
+  #app [data-adv-section="devices"] .mobile-scroll-cue { display:none!important; }
+  #app [data-adv-section="devices"] .table-wrap { overflow-x:hidden!important; }
+  #app [data-adv-section="devices"] table,
+  #app #deviceTable { display:block!important; width:100%!important; min-width:0!important; }
+  #app [data-adv-section="devices"] table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #app #deviceTable tr { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding:8px; }
+  #app #deviceTable td { min-width:0; width:auto!important; padding:0!important; border:0; }
+  #app #deviceTable :is(td:first-child,.device-empty-cell) { grid-column:1/-1; }
+  #app #deviceTable .device-monthly { grid-column:1/3; text-align:left; }
+  #app #deviceTable td:nth-child(7) { grid-column:3/5; justify-self:end; align-self:end; }
+  #app #deviceTable input { box-sizing:border-box; width:100%!important; min-width:0!important; min-height:36px; padding:5px 4px!important; }
+  #app #deviceTable input[type="number"] { appearance:textfield; }
+  #app #deviceTable input[type="number"]::-webkit-inner-spin-button { appearance:none; }
+  #app #deviceTable .device-remove { min-width:0; min-height:36px; padding:4px 8px; }
+  #app #deviceTable .compact-device-label { display:block; color:var(--muted); font-size:.7rem; font-weight:750; line-height:1.2; margin-bottom:3px; }
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:700px) and (max-width:1024px) {
+  #app #deviceTable tr { grid-template-columns:minmax(0,1fr) minmax(0,5rem) minmax(0,5rem) minmax(0,3.5rem) minmax(0,4rem) minmax(0,5rem) auto; align-items:end; }
+  #app #deviceTable tr[data-id] td { grid-column:auto; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1059,14 +1327,16 @@ html[data-household] #app .preview-lighting {
         <p id="alwaysDevicesEmpty">Add a fridge, freezer, router, or camera from the device presets, or set a device to 24 hours a day. It will appear here automatically.</p>
         <div id="alwaysDevicesDetails" hidden>
           <p id="alwaysDevicesRate"></p>
+          <div class="always-devices-labels" aria-hidden="true"><span>Device</span><span>Cost per year</span></div>
           <div class="always-devices-scroll" role="region" aria-label="Annual costs by device" tabindex="0">
             <table>
               <colgroup><col><col></colgroup>
-              <thead><tr><th scope="col">Device</th><th scope="col">Cost per year</th></tr></thead>
+              <thead class="always-devices-semantic-head"><tr><th scope="col">Device</th><th scope="col">Cost per year</th></tr></thead>
               <tbody id="alwaysDevicesRows"></tbody>
-              <tfoot><tr><th scope="row">Total per year</th><td id="alwaysDevicesTotal"></td></tr></tfoot>
+
             </table>
           </div>
+          <div class="always-devices-total"><strong>Total per year</strong> <span id="alwaysDevicesTotal"></span></div>
           <p id="alwaysDevicesShare"></p>
         </div>
       </section>
@@ -1083,9 +1353,9 @@ html[data-household] #app .preview-lighting {
         <div class="metric"><span>Monthly energy</span><strong id="monthlyKwh">0 kWh</strong></div>
         <div class="metric"><span>Estimated cost</span><strong id="monthlyCost">$0.00</strong></div>
       </div>
-      <div class="estimate-quality"><strong id="qualityTitle">Starting estimate</strong><span id="qualityText">Choose a home preset or add devices manually to begin.</span></div>
+      <div class="estimate-quality"><strong id="qualityTitle">Starting estimate</strong><span id="qualityText">Choose a home type to start your estimate, or add devices manually.</span></div>
       <details class="estimate-details"><summary>What this estimate includes</summary><div>Calculated from your selected devices, wattage, daily runtime, quantity, billing days, and electricity rate.<ul><li>Fixed service fees, delivery charges, taxes, rebates, and some tiered rates may not be included.</li><li>Imported effective rates can include more than the energy charge. Compare the result with your latest bill.</li></ul></div></details>
-      <div class="insight"><strong id="insightTitle">Build your household.</strong><span id="insightText">Choose a home preset or add devices manually to begin.</span></div>
+      <div class="insight"><strong id="insightTitle">Build your household</strong><span id="insightText">Choose a home type to start your estimate, or add devices manually.</span></div>
       <section class="estimate-facts" aria-label="Estimate context">
         <div class="estimate-fact fact-daily"><span>Daily average</span><strong id="dailyUsage">0.0 kWh</strong></div>
         <div class="estimate-fact fact-cost"><span>Cost per day</span><strong id="dailyCost">$0.00</strong></div>
@@ -1305,7 +1575,7 @@ function updateDevicePresetPreview(){const name=devicePresetSelect.value;if(name
 function setDevicePicker(open){devicePicker.hidden=!open;addDevice.setAttribute('aria-expanded',String(open));if(open){renderDevicePicker();devicePresetSelect.focus()}}
 function deviceIcon(name){const n=String(name||'').toLowerCase();if(/fridge|freezer/.test(n))return '🧊';if(/microwave|oven|stove|dishwasher|air fryer/.test(n))return '🍽️';if(/coffee/.test(n))return '☕';if(/kettle/.test(n))return '🫖';if(/toaster/.test(n))return '🍞';if(/washer|dryer/.test(n))return '🧺';if(/iron/.test(n))return '♨️';if(/air conditioner/.test(n))return '❄️';if(/space heater|water heater/.test(n))return '🔥';if(/fan/.test(n))return '🌀';if(/dehumidifier|humidifier/.test(n))return '💧';if(/tv/.test(n))return '📺';if(/playstation|game console/.test(n))return '🎮';if(/soundbar|smart speaker/.test(n))return '🔊';if(/streaming box|router/.test(n))return '📡';if(/desktop|monitor/.test(n))return '🖥️';if(/laptop/.test(n))return '💻';if(/printer/.test(n))return '🖨️';if(/lights/.test(n))return '💡';if(/vacuum/.test(n))return '🧹';if(/hair dryer/.test(n))return '💨';if(/charger/.test(n))return '🔌';if(/security camera/.test(n))return '📷';return '⚙️'}
 function isTypicalDevice(d){const c=catalog[d.name];return !!(c&&Math.abs(Number(d.w)-c.w)<.01&&Math.abs(Number(d.h)-c.h)<.01&&Math.abs(Number(d.d)-c.d*100)<.01)}
-function renderTable(){deviceTable.innerHTML=state.devices.length?state.devices.map(d=>`<tr data-id="${d.id}"><td><div class="device-name-cell"><span class="device-icon" aria-hidden="true">${deviceIcon(d.name)}</span><div class="device-name-stack"><input data-key="name" aria-label="Device name" value="${String(d.name).replace(/"/g,'&quot;')}">${isTypicalDevice(d)?'<span class="typical-badge">Typical preset</span>':''}</div></div></td><td><input class="device-input-watts" data-key="w" aria-label="Watts" type="number" min="0" value="${d.w}"></td><td><input class="device-input-hours" data-key="h" aria-label="Hours per day" type="number" min="0" max="24" step=".1" value="${d.h}"></td><td><input class="device-input-qty" data-key="q" aria-label="Quantity" type="number" min="1" max="99" value="${d.q}"></td><td><input class="device-input-duty" data-key="d" aria-label="Duty cycle percent" type="number" min="0" max="100" value="${d.d}"></td><td class="device-monthly">${monthly(d).toFixed(1)}</td><td><button class="danger device-remove" data-remove="${d.id}" type="button" aria-label="Remove ${String(d.name).replace(/"/g,'&quot;')}">Remove</button></td></tr>`).join(''):'<tr><td class="device-empty-cell" colspan="7"><strong>No devices added yet</strong><span>Choose a home preset above or use “+ Add device” to build your household manually.</span></td></tr>'}
+function renderTable(){deviceTable.innerHTML=state.devices.length?state.devices.map(d=>`<tr data-id="${d.id}"><td><div class="device-name-cell"><span class="device-icon" aria-hidden="true">${deviceIcon(d.name)}</span><div class="device-name-stack"><input data-key="name" aria-label="Device name" value="${String(d.name).replace(/"/g,'&quot;')}">${isTypicalDevice(d)?'<span class="typical-badge">Typical preset</span>':''}</div></div></td><td><span class="compact-device-label" aria-hidden="true">Watts</span><input class="device-input-watts" data-key="w" aria-label="Watts" type="number" min="0" value="${d.w}"></td><td><span class="compact-device-label" aria-hidden="true">Hours/day</span><input class="device-input-hours" data-key="h" aria-label="Hours per day" type="number" min="0" max="24" step=".1" value="${d.h}"></td><td><span class="compact-device-label" aria-hidden="true">Qty</span><input class="device-input-qty" data-key="q" aria-label="Quantity" type="number" min="1" max="99" value="${d.q}"></td><td><span class="compact-device-label" aria-hidden="true">Duty %</span><input class="device-input-duty" data-key="d" aria-label="Duty cycle percent" type="number" min="0" max="100" value="${d.d}"></td><td class="device-monthly"><span class="compact-device-label" aria-hidden="true">Monthly kWh</span>${monthly(d).toFixed(1)}</td><td><button class="danger device-remove" data-remove="${d.id}" type="button" aria-label="Remove ${String(d.name).replace(/"/g,'&quot;')}">Remove</button></td></tr>`).join(''):'<tr><td class="device-empty-cell" colspan="7"><strong>No devices added yet</strong><span>Choose a home preset above or use “+ Add device” to build your household manually.</span></td></tr>'}
 function applyHouseholdAccent(){
  const household=Object.hasOwn(HOUSEHOLD_VISUALS,state.home)?state.home:'default';
  if(household!=='default'){document.documentElement.dataset.household=household}else{delete document.documentElement.dataset.household}
@@ -1362,7 +1632,7 @@ function render(){
  else if(qualityScore>=6){qualityTitle.textContent='Strong planning estimate';qualityText.textContent='Household, devices, and imported utility data are included.'}
  else if(qualityScore>=4){qualityTitle.textContent='Good starting estimate';qualityText.textContent='Use the optional tools below for exact device schedules and deeper rate controls.'}
  else{qualityTitle.textContent='Basic estimate';qualityText.textContent='Review Device Controls to improve accuracy.'}
- if(!state.devices.length){insightTitle.textContent='Build your household.';insightText.textContent='Choose a home preset or add devices manually to begin.'}
+ if(!state.devices.length){insightTitle.textContent='Build your household';insightText.textContent='Choose a home type to start your estimate, or add devices manually.'}
  else{insightTitle.textContent=state.home==='custom'?'Custom household':`${homeName(state.home)} · ${state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'sleeping rooms not selected'}`;insightText.textContent=`${list[0].name} uses the most energy and represents about ${Math.round((list[0].kwh/kwh)*100)||0}% of this estimate. Check its runtime first.`}
 }
 let scrollCueFrame=0;
