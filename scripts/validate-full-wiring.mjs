@@ -10,7 +10,11 @@ req(app.includes("const kwh=total(),cost=kwh*(Number(state.rate)||0)"),'Core sum
 req(app.includes("dailyCost.textContent=money(cost/days)"),'Cost per day is not wired to core cost');
 req(app.includes("rateDisplay.textContent=`${money(state.rate)}/kWh`"),'Rate Used is not wired to saved rate');
 for(const f of files){const x=fs.readFileSync(f,'utf8');req(x.includes("k2e-v2-state"),`${f} does not read shared household state`)}
-req(fs.readFileSync('assets/k2e-evolution-rc38.js','utf8').includes('pulseCost.textContent=money(m.cost)'),'Home Pulse projected cost is not wired');
+const pulse=fs.readFileSync('assets/k2e-evolution-rc38.js','utf8');
+req(app.includes('monthlyCost.textContent=money(cost)'), 'Estimate Snapshot monthly cost is not wired');
+req(pulse.includes('review.dataset.device=m.top?.id') && app.includes('input[data-key="h"]'), 'Home Pulse runtime action is not wired');
+req(!pulse.includes('id="pulseCost"'), 'Monthly cost is duplicated in Home Pulse');
+req(pulse.includes('<h2>Compare a change</h2>'), 'What-If comparison heading is missing');
 req(fs.readFileSync('assets/k2e-forecast-rc40.js','utf8').includes('forecastBill.textContent=money(m.forecastCost)'),'Forecast projected bill is not wired');
 for(const f of ['assets/k2e-evolution-rc38.js','assets/k2e-forecast-rc40.js','assets/k2e-goals-rc44.js','assets/k2e-smart-hub-rc42.js','assets/k2e-consolidation-rc45.js']){
  const x=fs.readFileSync(f,'utf8');req(x.includes('k2e-state-changed'),`${f} does not subscribe to state-change synchronization`)

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'k2e-local-v2.0.0-rc.45-household-polish-20261203';
+const CACHE_NAME = 'k2e-local-v2.0.0-rc.45-home-pulse-flow-20261203';
 const APP_SHELL = [
   './','./index.html','./app.html','./manifest.json','./robots.txt','./sitemap.xml',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',

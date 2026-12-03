@@ -1210,6 +1210,37 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
   #app #deviceTable tr[data-id] td { grid-column:auto; }
 }
 </style>
+<style>
+#app #alwaysScrollCue { font-size:.75rem; line-height:1.2; color:var(--text); margin-bottom:3px; }
+#app .always-devices:not([hidden]) { min-block-size:0; }
+#app #estimateRateSource { display:block; margin-top:4px; color:var(--muted); }
+#app #deviceTable input { scroll-margin-block:16px; }
+</style>
+<style>
+#steps { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+#steps button.step { font:inherit; color:var(--text); text-align:left; }
+#steps .step { min-width:0; }
+#app .workspace-card > header { position:static; flex-shrink:0; }
+#app .adv-section .workspace-card::after {
+  content:"Scroll for more ↓"; position:static!important; flex:none;
+  padding:5px 8px; text-align:center; font-size:.75rem; font-weight:800;
+  color:var(--text); background:var(--panel)!important;
+  border-top:1px solid var(--household-edge,var(--line));
+  visibility:hidden;
+}
+#app .adv-section .workspace-card.has-scroll-more::after { visibility:visible; }
+#app .adv-section:not([data-adv-section="devices"]) .scroll-body { padding-bottom:12px!important; scroll-padding-bottom:12px; }
+#energyTools .advanced-nav > details { min-width:0; max-width:100%; }
+#energyTools .advanced-nav summary { border:1px solid var(--household-edge,var(--line)); border-radius:14px; padding:8px 12px; cursor:pointer; color:var(--text); }
+#energyTools .advanced-nav > details[open] { flex:1 0 100%; }
+#energyTools .secondary-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding-top:6px; }
+#app .pulse-action button { margin-top:8px; }
+#app #monthlyCost { white-space:nowrap; font-size:clamp(1rem,5vw,2rem); }
+@media(max-width:430px) {
+  #steps .step { padding:7px 4px; gap:4px; font-size:11px; }
+  #app .estimate-metrics .metric { padding-inline:6px; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1273,6 +1304,7 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
 <div class="steps" id="steps">
   <div class="step active" data-step="1"><b>1</b><span>Setup</span></div>
   <div class="step" data-step="2"><b>2</b><span>Estimate</span></div>
+  <button class="step" data-step="3" type="button"><b>3</b><span>Home Pulse</span></button>
 </div>
 
 <div class="main-grid">
@@ -1291,14 +1323,14 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
         <div class="form-cluster">
           <div class="field"><label for="bedrooms">Sleeping rooms</label><select id="bedrooms" aria-describedby="sleepingRoomHint" disabled><option value="">Optional home detail</option></select><small class="field-hint" id="sleepingRoomHint">Include bedrooms and rooms rented for sleeping.</small></div>
           <div class="field"><label for="people">People</label><select id="people"><option value="0" selected>Select people</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
-          <div class="field rate-field"><label for="rate">Electricity price per kWh</label><div class="rate-row"><input id="rate" type="number" min="0" step="0.01" value="0.00" aria-describedby="rateHelp rateSource"><button class="ghost" id="unknownRate" type="button">I don’t know</button></div><div class="rate-meta"><small id="rateHelp" class="help" style="display:block;margin:0">Use the price shown on your electricity bill.</small><span class="rate-source" id="rateSource">Entered manually</span></div><div class="rate-tools"><button class="ghost" id="importUtilityBtn" type="button" aria-expanded="false" aria-controls="utilityImport">Use a file from my provider</button></div><div class="import-summary" id="importSummary" hidden><strong id="importSummaryTitle">Utility rate imported</strong><span id="importSummaryText"></span><div class="summary-actions"><button class="ghost" id="replaceUtility" type="button">Replace file</button><button class="ghost" id="clearUtility" type="button">Clear imported rate</button></div></div><div class="utility-import" id="utilityImport" hidden><strong>Find your rate using a provider file</strong><ol class="utility-file-steps"><li>Open your electricity provider’s website and sign in there.</li><li>Look for a billing or usage download. Choose XML, CSV or JSON for one billing period.</li><li>Choose that file below. Review the rate K2E finds, then select <b>Use this rate</b>.</li></ol><p>PDF bills and photos do not work here. Your provider may not offer a supported file—if not, enter the price per kWh from your bill (18 cents = 0.18 dollars), or use <b>I don’t know</b> for a typical planning estimate.</p><p>Your file is read on this device, not uploaded. Maximum file size: 5 MB. Your current rate stays unchanged until you confirm.</p><input id="utilityFile" type="file" accept=".xml,.csv,.json,text/xml,text/csv,application/json" aria-describedby="importStatus"><div class="import-status" id="importStatus" role="status" aria-live="polite">No file selected.</div><div class="utility-rate-review" id="utilityRateReview" hidden><b>Review before using</b><p id="utilityRateProposal"></p><p id="utilityRateBasis"></p><div class="summary-actions"><button class="primary" id="confirmUtilityRate" type="button">Use this rate</button><button class="ghost" id="cancelUtilityRate" type="button">Cancel — keep my rate</button></div></div></div></div>
+          <div class="field rate-field"><label for="rate">Electricity price per kWh</label><div class="rate-row"><input id="rate" type="number" min="0" step="0.01" value="0.00" aria-describedby="rateHelp rateSource"><button class="ghost" id="unknownRate" type="button">I don’t know</button></div><div class="rate-meta"><small id="rateHelp" class="help" style="display:block;margin:0">Use the price shown on your electricity bill.</small><span class="rate-source" id="rateSource">Entered manually</span></div><div class="rate-tools"><button class="ghost" id="importUtilityBtn" type="button" aria-expanded="false" aria-controls="utilityImport">Import utility file</button></div><div class="import-summary" id="importSummary" hidden><strong id="importSummaryTitle">Utility rate imported</strong><span id="importSummaryText"></span><div class="summary-actions"><button class="ghost" id="replaceUtility" type="button">Replace file</button><button class="ghost" id="clearUtility" type="button">Clear imported rate</button></div></div><div class="utility-import" id="utilityImport" hidden><strong>Find your rate using a provider file</strong><ol class="utility-file-steps"><li>Open your electricity provider’s website and sign in there.</li><li>Look for a billing or usage download. Choose XML, CSV or JSON for one billing period.</li><li>Choose that file below. Review the rate K2E finds, then select <b>Use this rate</b>.</li></ol><p>PDF bills and photos do not work here. Your provider may not offer a supported file—if not, enter the price per kWh from your bill (18 cents = 0.18 dollars), or use <b>I don’t know</b> for a typical planning estimate.</p><p>Your file is read on this device, not uploaded. Maximum file size: 5 MB. Your current rate stays unchanged until you confirm.</p><input id="utilityFile" type="file" accept=".xml,.csv,.json,text/xml,text/csv,application/json" aria-describedby="importStatus"><div class="import-status" id="importStatus" role="status" aria-live="polite">No file selected.</div><div class="utility-rate-review" id="utilityRateReview" hidden><b>Review before using</b><p id="utilityRateProposal"></p><p id="utilityRateBasis"></p><div class="summary-actions"><button class="primary" id="confirmUtilityRate" type="button">Use this rate</button><button class="ghost" id="cancelUtilityRate" type="button">Cancel — keep my rate</button></div></div></div></div>
         </div>
         <div class="setup-summary-grid" id="setupSummaryGrid">
           <div class="home-summary" id="homeSummary"><strong>No preset selected.</strong> Choose a home for a starting profile, or add devices manually to build a custom household.</div>
           <div class="preset-note" id="presetNote"><strong>Home presets are optional</strong><span>Choose one for common devices, or build your household manually.</span></div>
         </div>
       </div>
-      <div class="actions"><span></span><button class="primary" data-next="2" type="button" aria-label="View K2E Insights for this household">View Insights</button></div>
+      <div class="actions"><span></span><button class="primary" data-next="2" type="button" aria-label="View household estimate and insights">View estimate</button></div>
     </div>
 
     <div class="screen" data-screen="2">
@@ -1320,7 +1352,7 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
         </div>
         <div class="savings-tips" id="savingTips"></div>
       </section>
-      <div class="actions"><button class="ghost" data-back="1" type="button">Change home details</button><button class="primary" id="openTools" type="button">Open detailed tools</button></div>
+      <div class="actions"><button class="ghost" data-back="1" type="button">Change home details</button><button class="primary" id="openTools" type="button">Open Home Pulse</button></div>
     </div>
       <section class="always-devices" id="alwaysDevicesCard" hidden aria-labelledby="alwaysDevicesTitle">
         <h3 id="alwaysDevicesTitle">Always-on devices</h3>
@@ -1336,6 +1368,7 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
 
             </table>
           </div>
+          <p id="alwaysScrollCue" hidden>Scroll for more ↓</p>
           <div class="always-devices-total"><strong>Total per year</strong> <span id="alwaysDevicesTotal"></span></div>
           <p id="alwaysDevicesShare"></p>
         </div>
@@ -1360,7 +1393,7 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
         <div class="estimate-fact fact-daily"><span>Daily average</span><strong id="dailyUsage">0.0 kWh</strong></div>
         <div class="estimate-fact fact-cost"><span>Cost per day</span><strong id="dailyCost">$0.00</strong></div>
         <div class="estimate-fact fact-top"><span>Largest user share</span><strong id="topShare">0%</strong></div>
-        <div class="estimate-fact fact-rate"><span>Rate used</span><strong id="rateDisplay">$0.00/kWh</strong></div>
+        <div class="estimate-fact fact-rate"><span>Rate used</span><strong id="rateDisplay">$0.00/kWh</strong><small id="estimateRateSource"></small></div>
       </section>
       <section class="simple-chart" aria-labelledby="simpleChartTitle">
         <div class="simple-chart-head">
@@ -1378,11 +1411,10 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
     <div>
       <span class="section-kicker">Detailed workspace</span>
       <h2><a id="workspaceEntry" href="#energyTools">Go deeper only when you need to</a></h2>
-      <p>Devices, Smart Home planning, AI Advisor, rates, and reports now live in a cleaner internal workspace instead of feeling like separate disconnected screens.</p>
+      <p>Review your next step, edit devices, or test a change.</p>
     </div>
-    <div class="workspace-meta">Same K2E logic · redesigned UI</div>
   </div>
-<section class="tools-grid tools-shell" id="energyTools" aria-labelledby="toolsTitle">
+<section class="tools-grid tools-shell" id="energyTools" aria-label="Energy tools">
   <div class="panel tools-nav-panel"><div class="tools-nav-row"><div class="advanced-nav" role="tablist" aria-label="Energy tools">
     <button class="active" data-adv-tab="devices" type="button" role="tab" aria-selected="true">Device controls <span class="tab-count" id="deviceTabCount">0</span></button>
     <button data-adv-tab="smart" type="button" role="tab" aria-selected="false">Smart home</button>
@@ -1417,7 +1449,7 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
       </details>
     </section>
 
-<footer class="footer">K2E Local v2.0.0-rc.45 · Private planning tool · Estimates depend on the information entered. · <a href="#privacy">About &amp; Privacy</a></footer>
+<footer class="footer">K2E Local v2.0.0-rc.45 · Private planning tool · Estimates depend on the information entered.</footer>
 </div>
 <script>
 (()=>{
@@ -1486,12 +1518,23 @@ function chooseHome(id){
  save();render();
 }
 function setBedrooms(value){const wasPreset=isUntouchedPreset(),next=Number(value)||0;state.bedrooms=next?Math.max(1,Math.min(bedroomLimit(state.home),next)):0;if(wasPreset)state.devices=seedDevices(state.home);else if(state.home!=='custom'){const lights=state.devices.find(d=>d.name==='Lights');if(lights)lights.q=lightCount()}save();render()}
-function setStep(n){state.step=Math.max(1,Math.min(2,n));save();document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',Number(x.dataset.screen)===state.step));document.querySelectorAll('.step').forEach(x=>x.classList.toggle('active',Number(x.dataset.step)===state.step));setSidebarActive(state.step===1?'setup':'estimate')}
+function markWorkflowStep(step){document.querySelectorAll('#steps [data-step]').forEach(node=>{const active=Number(node.dataset.step)===step;node.classList.toggle('active',active);if(active)node.setAttribute('aria-current','step');else node.removeAttribute('aria-current')})}
+function setStep(n,{refresh=false}={}){state.step=Math.max(1,Math.min(2,n));save();document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',Number(x.dataset.screen)===state.step));if(!refresh||!document.querySelector('[data-step="3"].active'))markWorkflowStep(state.step);setSidebarActive(state.step===1?'setup':'estimate')}
 function renderHome(){homeChoices.innerHTML=presets.map(p=>{const selected=state.home===p.id;return `<button class="choice ${selected?'selected':''}" data-home="${p.id}" type="button" aria-pressed="${selected}" aria-label="${p.name} home preset${selected?', selected':''}"><strong><svg class="home-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#preview-icon-${p.id}"></use></svg>${p.name}</strong><span>${p.desc}</span></button>`}).join('')}
 function sorted(){return [...state.devices].map(d=>({...d,kwh:monthly(d)})).sort((a,b)=>b.kwh-a.kwh)}
 function renderBars(id){const list=sorted(),max=Math.max(1,...list.map(x=>x.kwh)),limit=id==='simpleBars'?5:8;document.getElementById(id).innerHTML=list.length?list.slice(0,limit).map(d=>`<div class="bar-row"><span>${d.name}</span><div class="track" aria-label="${d.name}: ${d.kwh.toFixed(1)} kilowatt-hours"><div class="fill" style="width:${Math.max(3,d.kwh/max*100)}%"></div></div><strong>${d.kwh.toFixed(1)} kWh</strong></div>`).join(''):'<p class="help">Add devices to see the biggest energy users.</p>'}
-function renderCoreSummary(){const kwh=total(),cost=kwh*(Number(state.rate)||0),list=sorted(),days=Math.max(1,Number(state.days)||30);monthlyKwh.textContent=`${kwh.toFixed(1)} kWh`;monthlyCost.textContent=money(cost);dailyUsage.textContent=`${(kwh/days).toFixed(1)} kWh`;dailyCost.textContent=money(cost/days);topShare.textContent=list.length&&kwh?`${Math.round((list[0].kwh/kwh)*100)}%`:'0%';rateDisplay.textContent=`${money(state.rate)}/kWh`;return{kwh,cost,list,days}}
+function renderCoreSummary(){const kwh=total(),cost=kwh*(Number(state.rate)||0),list=sorted(),days=Math.max(1,Number(state.days)||30);monthlyKwh.textContent=`${kwh.toFixed(1)} kWh`;monthlyCost.textContent=money(cost);dailyUsage.textContent=`${(kwh/days).toFixed(1)} kWh`;dailyCost.textContent=money(cost/days);topShare.textContent=list.length&&kwh?`${Math.round((list[0].kwh/kwh)*100)}%`:'0%';rateDisplay.textContent=`${money(state.rate)}/kWh`;document.getElementById('estimateRateSource').textContent=!(Number(state.rate)>0)?'Rate not set':state.rateSource==='imported'?'From provider file':state.rateEstimated?'Typical rate':'Entered manually';return{kwh,cost,list,days}}
+const alwaysList=document.querySelector('.always-devices-scroll');
+const alwaysScrollCue=document.getElementById('alwaysScrollCue');
+function updateAlwaysScrollCue(){
+  const more=alwaysList.scrollHeight-alwaysList.clientHeight-alwaysList.scrollTop>2;
+  alwaysScrollCue.style.visibility=more?'visible':'hidden';
+}
+alwaysScrollCue.hidden=false;
+alwaysList.addEventListener('scroll',updateAlwaysScrollCue,{passive:true});
+new ResizeObserver(updateAlwaysScrollCue).observe(alwaysList);
 function renderAlwaysOnDevices(list){
+ requestAnimationFrame(updateAlwaysScrollCue);
  document.getElementById('alwaysDevicesCard').hidden=!state.home&&!list.length;
  const devices=list.filter(device=>Number(device.h)===24);
  document.getElementById('alwaysDevicesEmpty').hidden=devices.length>0;
@@ -1575,17 +1618,17 @@ function updateDevicePresetPreview(){const name=devicePresetSelect.value;if(name
 function setDevicePicker(open){devicePicker.hidden=!open;addDevice.setAttribute('aria-expanded',String(open));if(open){renderDevicePicker();devicePresetSelect.focus()}}
 function deviceIcon(name){const n=String(name||'').toLowerCase();if(/fridge|freezer/.test(n))return '🧊';if(/microwave|oven|stove|dishwasher|air fryer/.test(n))return '🍽️';if(/coffee/.test(n))return '☕';if(/kettle/.test(n))return '🫖';if(/toaster/.test(n))return '🍞';if(/washer|dryer/.test(n))return '🧺';if(/iron/.test(n))return '♨️';if(/air conditioner/.test(n))return '❄️';if(/space heater|water heater/.test(n))return '🔥';if(/fan/.test(n))return '🌀';if(/dehumidifier|humidifier/.test(n))return '💧';if(/tv/.test(n))return '📺';if(/playstation|game console/.test(n))return '🎮';if(/soundbar|smart speaker/.test(n))return '🔊';if(/streaming box|router/.test(n))return '📡';if(/desktop|monitor/.test(n))return '🖥️';if(/laptop/.test(n))return '💻';if(/printer/.test(n))return '🖨️';if(/lights/.test(n))return '💡';if(/vacuum/.test(n))return '🧹';if(/hair dryer/.test(n))return '💨';if(/charger/.test(n))return '🔌';if(/security camera/.test(n))return '📷';return '⚙️'}
 function isTypicalDevice(d){const c=catalog[d.name];return !!(c&&Math.abs(Number(d.w)-c.w)<.01&&Math.abs(Number(d.h)-c.h)<.01&&Math.abs(Number(d.d)-c.d*100)<.01)}
-function renderTable(){deviceTable.innerHTML=state.devices.length?state.devices.map(d=>`<tr data-id="${d.id}"><td><div class="device-name-cell"><span class="device-icon" aria-hidden="true">${deviceIcon(d.name)}</span><div class="device-name-stack"><input data-key="name" aria-label="Device name" value="${String(d.name).replace(/"/g,'&quot;')}">${isTypicalDevice(d)?'<span class="typical-badge">Typical preset</span>':''}</div></div></td><td><span class="compact-device-label" aria-hidden="true">Watts</span><input class="device-input-watts" data-key="w" aria-label="Watts" type="number" min="0" value="${d.w}"></td><td><span class="compact-device-label" aria-hidden="true">Hours/day</span><input class="device-input-hours" data-key="h" aria-label="Hours per day" type="number" min="0" max="24" step=".1" value="${d.h}"></td><td><span class="compact-device-label" aria-hidden="true">Qty</span><input class="device-input-qty" data-key="q" aria-label="Quantity" type="number" min="1" max="99" value="${d.q}"></td><td><span class="compact-device-label" aria-hidden="true">Duty %</span><input class="device-input-duty" data-key="d" aria-label="Duty cycle percent" type="number" min="0" max="100" value="${d.d}"></td><td class="device-monthly"><span class="compact-device-label" aria-hidden="true">Monthly kWh</span>${monthly(d).toFixed(1)}</td><td><button class="danger device-remove" data-remove="${d.id}" type="button" aria-label="Remove ${String(d.name).replace(/"/g,'&quot;')}">Remove</button></td></tr>`).join(''):'<tr><td class="device-empty-cell" colspan="7"><strong>No devices added yet</strong><span>Choose a home preset above or use “+ Add device” to build your household manually.</span></td></tr>'}
+function renderTable(){deviceTable.innerHTML=state.devices.length?state.devices.map(d=>`<tr data-id="${d.id}"><td><div class="device-name-cell"><span class="device-icon" aria-hidden="true">${deviceIcon(d.name)}</span><div class="device-name-stack"><input data-key="name" aria-label="Device name" value="${String(d.name).replace(/"/g,'&quot;')}">${isTypicalDevice(d)?'<span class="typical-badge">Typical preset</span>':''}</div></div></td><td><span class="compact-device-label" aria-hidden="true">Watts</span><input enterkeyhint="done" class="device-input-watts" data-key="w" aria-label="Watts" type="number" min="0" value="${d.w}"></td><td><span class="compact-device-label" aria-hidden="true">Hours/day</span><input enterkeyhint="done" class="device-input-hours" data-key="h" aria-label="Hours per day" type="number" min="0" max="24" step=".1" value="${d.h}"></td><td><span class="compact-device-label" aria-hidden="true">Qty</span><input enterkeyhint="done" class="device-input-qty" data-key="q" aria-label="Quantity" type="number" min="1" max="99" value="${d.q}"></td><td><span class="compact-device-label" aria-hidden="true">Duty %</span><input enterkeyhint="done" class="device-input-duty" data-key="d" aria-label="Duty cycle percent" type="number" min="0" max="100" value="${d.d}"></td><td class="device-monthly"><span class="compact-device-label" aria-hidden="true">Monthly kWh</span>${monthly(d).toFixed(1)}</td><td><button class="danger device-remove" data-remove="${d.id}" type="button" aria-label="Remove ${String(d.name).replace(/"/g,'&quot;')}">Remove</button></td></tr>`).join(''):'<tr><td class="device-empty-cell" colspan="7"><strong>No devices added yet</strong><span>Choose a home preset above or use “+ Add device” to build your household manually.</span></td></tr>'}
 function applyHouseholdAccent(){
  const household=Object.hasOwn(HOUSEHOLD_VISUALS,state.home)?state.home:'default';
  if(household!=='default'){document.documentElement.dataset.household=household}else{delete document.documentElement.dataset.household}
  const artwork=document.getElementById('internalArtwork');
  if(artwork){artwork.src=HOUSEHOLD_VISUALS[household];artwork.dataset.householdVisual=household;artwork.closest('.preview-artwork').style.setProperty('--scene-backdrop',`url("${artwork.src}")`)}
 }
-function render(){
+function render({keepDeviceRows=false}={}){
  applyHouseholdAccent();
  const hasHousehold=!!(state.home||(Array.isArray(state.devices)&&state.devices.length)||state.rateSource==='imported');globalReset.hidden=false;globalReset.disabled=!hasHousehold;globalReset.setAttribute('aria-disabled',String(!hasHousehold));if(!hasHousehold){globalReset.textContent='Start over';globalReset.dataset.confirm='false'}if(resetAll)resetAll.hidden=!hasHousehold;
- document.documentElement.dataset.theme=state.theme;people.value=state.people;rate.value=state.rate;days.value=state.days;peakRate.value=state.peakRate;offPeakRate.value=state.offPeakRate;peakShare.value=state.peakShare;smartThermostat.checked=state.smartThermostat;smartPlugs.checked=state.smartPlugs;smartLights.checked=state.smartLights;rateHelp.textContent=state.rateSource==='imported'?'Review the imported effective rate against your latest bill.':state.rateEstimated?'Using a typical planning rate. Replace it anytime with the rate from your bill.':'Use the price shown on your electricity bill.';rateSource.textContent=state.rateSource==='imported'?'Imported from utility data':state.rateEstimated?'Typical planning rate':'Entered manually';unknownRate.textContent=state.rateEstimated?'Using typical rate':'I don’t know';importSummary.hidden=state.rateSource!=='imported';if(state.rateSource==='imported'){importSummaryText.textContent=`${state.rateImportName||'Utility file'} · ${money(state.rate)}/kWh${state.rateImportMethod?` · ${state.rateImportMethod}`:''}`;}
+ document.documentElement.dataset.theme=state.theme;people.value=state.people;rate.value=state.rate;days.value=state.days;peakRate.value=state.peakRate;offPeakRate.value=state.offPeakRate;peakShare.value=state.peakShare;smartThermostat.checked=state.smartThermostat;smartPlugs.checked=state.smartPlugs;smartLights.checked=state.smartLights;rateHelp.textContent=state.rateSource==='imported'?'Review the imported effective rate against your latest bill.':state.rateEstimated?'Replace this with your bill rate when available.':'Use the rate shown on your electricity bill.';rateSource.textContent=state.rateSource==='imported'?'Imported from utility data':state.rateEstimated?'Typical planning rate':'Entered manually';unknownRate.textContent='Use typical rate';importSummary.hidden=state.rateSource!=='imported';if(state.rateSource==='imported'){importSummaryText.textContent=`${state.rateImportName||'Utility file'} · ${money(state.rate)}/kWh${state.rateImportMethod?` · ${state.rateImportMethod}`:''}`;}
  const isCustom=state.home==='custom';
  document.getElementById('setupSummaryGrid').hidden=!!state.home&&!isCustom;
  const maxBeds=state.home?bedroomLimit(state.home):0;
@@ -1593,7 +1636,7 @@ function render(){
  if(state.home){bedrooms.value=String(state.bedrooms||0)}
  homeSummary.innerHTML=isCustom?`<strong>Custom household</strong> · ${state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'sleeping rooms optional'} · ${state.people?`${state.people} ${state.people===1?'person':'people'}`:'people optional'} · ${state.devices.length} device${state.devices.length===1?'':'s'} modeled.`:state.home?`<strong>${homeName(state.home)}</strong> · ${state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'choose sleeping rooms'} · ${state.people?`${state.people} ${state.people===1?'person':'people'}`:'choose people'}.`:'<strong>No preset selected.</strong> Choose Apartment, Townhouse, House, or Custom to begin.';
  presetNote.innerHTML=isCustom?(state.devices.length?'<strong>Custom household</strong><span>Your devices are kept when you switch home types. Add or edit them in Device Controls.</span>':'<strong>Start with your first device</strong><span>Sleeping rooms and people are optional. Add a device to see your estimate change.</span><button class="primary" id="customAddFirstDevice" type="button">+ Add your first device</button>'):state.home?`<strong>Recommended setup ready</strong><span>${state.devices.length} common devices included. Fine-tune them anytime in Device Controls.</span>`:'<strong>Home presets are optional</strong><span>Choose one for common devices, or build your household manually.</span>';
- setStep(state.step||1);renderHome();renderTable();renderBars('simpleBars');renderBars('advancedBars');renderSavings();
+ setStep(state.step||1,{refresh:true});renderHome();if(!keepDeviceRows)renderTable();renderBars('simpleBars');renderBars('advancedBars');renderSavings();
  const coreSummary=renderCoreSummary(),kwh=coreSummary.kwh,cost=coreSummary.cost,list=coreSummary.list;deviceCount.textContent=`${state.devices.length} device${state.devices.length===1?'':'s'}`;const tabCount=document.getElementById('deviceTabCount');if(tabCount)tabCount.textContent=state.devices.length;
  const climateLoads=list.filter(d=>/air conditioner|space heater|heat pump|furnace/i.test(d.name));
  const plugLoads=list.filter(d=>/tv|playstation|game console|soundbar|streaming box|desktop|laptop|monitor|printer|charger|smart speaker/i.test(d.name));
@@ -1633,7 +1676,11 @@ function render(){
  else if(qualityScore>=4){qualityTitle.textContent='Good starting estimate';qualityText.textContent='Use the optional tools below for exact device schedules and deeper rate controls.'}
  else{qualityTitle.textContent='Basic estimate';qualityText.textContent='Review Device Controls to improve accuracy.'}
  if(!state.devices.length){insightTitle.textContent='Build your household';insightText.textContent='Choose a home type to start your estimate, or add devices manually.'}
- else{insightTitle.textContent=state.home==='custom'?'Custom household':`${homeName(state.home)} · ${state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'sleeping rooms not selected'}`;insightText.textContent=`${list[0].name} uses the most energy and represents about ${Math.round((list[0].kwh/kwh)*100)||0}% of this estimate. Check its runtime first.`}
+ else{insightTitle.textContent=[
+  state.home==='custom'?'Custom household':homeName(state.home),
+  state.bedrooms?`${state.bedrooms} sleeping room${state.bedrooms===1?'':'s'}`:'',
+  state.people?`${state.people} ${state.people===1?'person':'people'}`:''
+ ].filter(Boolean).join(' · ');insightText.textContent=`${list[0].name} uses the most energy and represents about ${Math.round((list[0].kwh/kwh)*100)||0}% of this estimate. Check its runtime first.`}
 }
 let scrollCueFrame=0;
 function updateScrollCues(){scrollCueFrame=0;document.querySelectorAll('.adv-section .workspace-card').forEach(card=>{const body=card.querySelector('.scroll-body');const active=card.closest('.adv-section')?.classList.contains('active');card.classList.toggle('has-scroll-more',!!(active&&body&&body.scrollHeight-body.clientHeight>8&&body.scrollTop+body.clientHeight<body.scrollHeight-8))})}
@@ -1644,13 +1691,13 @@ window.addEventListener('load',scheduleScrollCues);
 window.addEventListener('k2e-state-changed',scheduleScrollCues);
 new MutationObserver(scheduleScrollCues).observe(document.querySelector('.workspace-shell'),{subtree:true,childList:true,characterData:true});
 function activateEnergyTool(name){document.querySelectorAll('[data-adv-tab]').forEach(x=>{const active=x.dataset.advTab===name;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active))});document.querySelectorAll('[data-adv-section]').forEach(x=>x.classList.toggle('active',x.dataset.advSection===name));setSidebarActive(name);scheduleScrollCues()}function openEnergyWorkspace(){
- const active=energyTools.querySelector('[data-adv-section].active')?.dataset.advSection;
- const tab=(active&&energyTools.querySelector(`[data-adv-tab="${active}"]`))
-  ||energyTools.querySelector('[data-adv-tab="pulse"], [data-adv-tab="devices"]');
+ markWorkflowStep(3);
+ const tab=energyTools.querySelector('[data-adv-tab="pulse"]');
  tab?.click();
  energyTools.scrollIntoView({behavior:'smooth',block:'start'});
 }
 openTools.addEventListener('click',openEnergyWorkspace);
+document.querySelector('[data-step="3"]').addEventListener('click',openEnergyWorkspace);
 document.getElementById('workspaceEntry').addEventListener('click',event=>{
  event.preventDefault();
  openEnergyWorkspace();
@@ -1753,7 +1800,22 @@ utilityFile.addEventListener('change',async()=>{
  }catch(err){if(generation!==utilityReadGeneration)return;importStatus.className='import-status error';importStatus.textContent=err.message||'This file could not be read. Your rate has not changed.';}
 });
 document.addEventListener('click',e=>{const h=e.target.closest('[data-home]');if(h)chooseHome(h.dataset.home);const n=e.target.closest('[data-next]');if(n)setStep(Number(n.dataset.next));const b=e.target.closest('[data-back]');if(b)setStep(Number(b.dataset.back));const r=e.target.closest('[data-remove]');if(r){state.devices=state.devices.filter(d=>d.id!==r.dataset.remove);save();render()}});
-document.addEventListener('change',e=>{if(e.target.id==='people'){const wasPreset=isUntouchedPreset();state.people=Number(e.target.value);if(wasPreset)state.devices=seedDevices(state.home);else if(state.home!=='custom'){const lights=state.devices.find(d=>d.name==='Lights'),tv=state.devices.find(d=>d.name==='TV'),lap=state.devices.find(d=>d.name==='Laptop');if(lights)lights.q=lightCount();if(tv)tv.q=Math.max(1,Math.ceil(state.people/2));if(lap)lap.q=Math.max(1,state.people)}save();render()}if(e.target.id==='bedrooms'){setBedrooms(e.target.value)}if(e.target.id==='rate'){state.rate=Math.max(0,Number(e.target.value)||0);state.rateEstimated=false;state.rateSource='manual';state.rateImportName='';state.rateImportMethod='';state.rateImportDate='';save();render()}if(e.target.id==='days'){state.days=Math.min(31,Math.max(28,Number(e.target.value)||30));save();render()}if(e.target.id==='peakRate'){state.peakRate=Math.max(0,Number(e.target.value)||0);save();render()}if(e.target.id==='offPeakRate'){state.offPeakRate=Math.max(0,Number(e.target.value)||0);save();render()}if(e.target.id==='peakShare'){state.peakShare=Math.min(100,Math.max(0,Number(e.target.value)||0));save();render()}if(e.target.id==='smartThermostat'){state.smartThermostat=e.target.checked;save();render()}if(e.target.id==='smartPlugs'){state.smartPlugs=e.target.checked;save();render()}if(e.target.id==='smartLights'){state.smartLights=e.target.checked;save();render()}if(e.target.closest('#deviceTable')&&e.target.dataset.key){const row=e.target.closest('tr'),d=state.devices.find(x=>x.id===row.dataset.id);if(d){d[e.target.dataset.key]=e.target.dataset.key==='name'?e.target.value:Number(e.target.value);save();render()}}});
+document.addEventListener('change',e=>{if(e.target.id==='people'){const wasPreset=isUntouchedPreset();state.people=Number(e.target.value);if(wasPreset)state.devices=seedDevices(state.home);else if(state.home!=='custom'){const lights=state.devices.find(d=>d.name==='Lights'),tv=state.devices.find(d=>d.name==='TV'),lap=state.devices.find(d=>d.name==='Laptop');if(lights)lights.q=lightCount();if(tv)tv.q=Math.max(1,Math.ceil(state.people/2));if(lap)lap.q=Math.max(1,state.people)}save();render()}if(e.target.id==='bedrooms'){setBedrooms(e.target.value)}if(e.target.id==='rate'){state.rate=Math.max(0,Number(e.target.value)||0);state.rateEstimated=false;state.rateSource='manual';state.rateImportName='';state.rateImportMethod='';state.rateImportDate='';save();render()}if(e.target.id==='days'){state.days=Math.min(31,Math.max(28,Number(e.target.value)||30));save();render()}if(e.target.id==='peakRate'){state.peakRate=Math.max(0,Number(e.target.value)||0);save();render()}if(e.target.id==='offPeakRate'){state.offPeakRate=Math.max(0,Number(e.target.value)||0);save();render()}if(e.target.id==='peakShare'){state.peakShare=Math.min(100,Math.max(0,Number(e.target.value)||0));save();render()}if(e.target.id==='smartThermostat'){state.smartThermostat=e.target.checked;save();render()}if(e.target.id==='smartPlugs'){state.smartPlugs=e.target.checked;save();render()}if(e.target.id==='smartLights'){state.smartLights=e.target.checked;save();render()}if(e.target.closest('#deviceTable')&&e.target.dataset.key){const row=e.target.closest('tr'),d=state.devices.find(x=>x.id===row.dataset.id);if(d){const key=e.target.dataset.key;
+d[key]=key==='name'?e.target.value:Number(e.target.value);
+row.querySelector('.device-monthly').lastChild.textContent=monthly(d).toFixed(1);
+const badge=row.querySelector('.typical-badge');
+if(badge&&!isTypicalDevice(d))badge.remove();
+if(!badge&&isTypicalDevice(d)){
+  const label=document.createElement('span');
+  label.className='typical-badge';
+  label.textContent='Typical preset';
+  row.querySelector('.device-name-stack').append(label);
+}
+if(key==='name'){
+  row.querySelector('.device-icon').innerHTML=deviceIcon(d.name);
+  row.querySelector('.device-remove').setAttribute('aria-label','Remove '+d.name);
+}
+save();render({keepDeviceRows:true})}}});
 addDevice.addEventListener('click',()=>setDevicePicker(devicePicker.hidden));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!devicePicker.hidden){setDevicePicker(false);addDevice.focus()}});document.addEventListener('click',e=>{if(!devicePicker.hidden&&!devicePicker.contains(e.target)&&e.target!==addDevice){setDevicePicker(false)}});cancelAddDevice.addEventListener('click',()=>setDevicePicker(false));devicePresetSelect.addEventListener('change',updateDevicePresetPreview);confirmAddDevice.addEventListener('click',()=>{const name=devicePresetSelect.value;if(!state.home){state.home='custom';state.bedrooms=0}ensurePlanningRate();if(name==='__custom__'){state.devices.push({id:crypto.randomUUID(),name:'Custom device',w:100,h:1,q:1,d:100})}else{const c=catalog[name];state.devices.push({id:crypto.randomUUID(),name,w:c.w,h:c.h,q:1,d:c.d*100})}save();render();setDevicePicker(false);activateEnergyTool('devices')});
 function clearK2EPlanningData(){
  try{localStorage.removeItem('k2e-v2-state')}catch{}
@@ -1824,5 +1886,54 @@ setTheme(state.theme);render();updateShellClock();setInterval(updateShellClock,6
 <script src="./assets/k2e-ui-polish-rc43.js"></script>
 <script src="./assets/k2e-goals-rc44.js"></script>
 <script src="./assets/k2e-consolidation-rc45.js"></script>
+<script>
+const deviceEditor=document.getElementById('deviceTable');
+deviceEditor.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&event.target.matches('input[data-key]')){
+    event.preventDefault();
+    event.target.blur();
+  }
+});
+window.visualViewport?.addEventListener('resize',()=>{
+  const field=document.activeElement;
+  if(!field?.matches('#deviceTable input[data-key]'))return;
+  const viewport=window.visualViewport;
+  if(field.getBoundingClientRect().bottom>viewport.offsetTop+viewport.height-12){
+    field.scrollIntoView({block:'nearest',inline:'nearest'});
+    const bottom=field.getBoundingClientRect().bottom;
+    if(bottom>viewport.offsetTop+viewport.height-12)window.scrollBy(0,bottom-viewport.offsetTop-viewport.height+12);
+  }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const nav=document.querySelector('.advanced-nav');
+  const primary=['pulse','devices','whatif'];
+  primary.forEach(key=>nav.append(nav.querySelector(`[data-adv-tab="${key}"]`)));
+  const more=document.createElement('details');
+  const summary=document.createElement('summary');
+  summary.textContent='More tools';
+  const extras=document.createElement('div');
+  extras.className='secondary-tools';
+  nav.querySelectorAll('[data-adv-tab]').forEach(button=>{
+    if(!primary.includes(button.dataset.advTab)) extras.append(button);
+  });
+  more.append(summary,extras);
+  nav.append(more);
+
+  document.getElementById('pulseReviewDevice').addEventListener('click',event=>{
+    const deviceId=event.currentTarget.dataset.device;
+    activateEnergyTool('devices');
+    const runtime=deviceTable.querySelector(`tr[data-id="${CSS.escape(deviceId)}"] input[data-key="h"]`);
+    runtime?.scrollIntoView({block:'center'});
+    runtime?.focus({preventScroll:true});
+  });
+  document.getElementById('pulseShowAlways').addEventListener('click',()=>{
+    const list=document.querySelector('.always-devices-scroll');
+    document.getElementById('alwaysDevicesCard').scrollIntoView({block:'start'});
+    list.focus({preventScroll:true});
+  });
+});
+</script>
 </body>
 </html>

@@ -95,7 +95,7 @@ requireText(app, 'K2E Insights', 'K2E Insights heading is missing');
 requireText(app, 'id="dailyUsage"', 'Daily-average estimate context is missing');
 requireText(app, 'id="topShare"', 'Largest-user share context is missing');
 requireText(app, '--accent2:#8bd3ff', 'Accessible dark-theme blue accent is missing');
-requireText(app, 'View Insights', 'View Insights action is missing');
+requireText(app, 'View estimate', 'View estimate action is missing');
 requireText(app, "localStorage.removeItem('k2e-v2-state')", 'Start Over does not explicitly clear persisted household state');
 requireText(app, "state={...defaultState,theme:keepTheme,devices:[]}", 'Start Over does not rebuild a clean device state');
 requireText(app, 'id="accuracyInsightTitle"', 'Dynamic accuracy insight is missing');
@@ -105,7 +105,7 @@ requireText(app, 'id="modelInsightTitle"', 'Dynamic household-model insight is m
 requireText(app, 'school/work hours', 'Schedule accuracy guidance is missing');
 requireText(app, 'Top household insight', 'Personalized Insights emphasis label is missing');
 requireText(app, 'prefers-reduced-motion:reduce', 'Reduced-motion accessibility support is missing');
-requireText(app, 'aria-label="View K2E Insights for this household"', 'Accessible View Insights label is missing');
+requireText(app, 'aria-label="View household estimate and insights"', 'Accessible View estimate label is missing');
 requireText(app, "K2E Local v2.0.0-rc.45", "App footer version is stale");
 requireText(app, "k2e-forecast-rc40.js", "RC40 forecast layer is missing");
 requireText(app, "k2e-timeline-rc41.js", "RC41 timeline layer is missing");
