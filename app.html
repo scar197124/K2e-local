@@ -1397,6 +1397,37 @@ html[data-theme="light"] :is(h1,h2,h3,h4,.metric strong,.mini strong,.estimate-v
 html[data-theme="light"] :is(p,.muted,small,.helper,.field label){
   color:var(--muted);
 }
+
+/* CTA hierarchy: keep primary actions vivid while surrounding UI stays quietly colorful. */
+html[data-theme="light"] :is(.topbar,.welcome-panel,.visual-panel,.surface-card,.workspace-shell,.workspace-card,.estimate-panel,.tools-nav-panel,.forecast-card,.timeline-card,.smart-hub-card,.goal-card){
+  border-color:color-mix(in srgb,var(--household-accent) 68%,#3f7188)!important;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--household-accent) 7%,#f8fcfd) 0%,#f3f9fb 52%,color-mix(in srgb,var(--household-accent-2) 4%,#e6f1f5) 100%)!important;
+  box-shadow:0 13px 28px rgba(25,67,90,.14),inset 0 1px rgba(255,255,255,.94),0 0 0 1px color-mix(in srgb,var(--household-accent) 9%,transparent)!important;
+}
+html[data-theme="light"] :is(.metric,.mini,.review-item,.review-devices,.estimate-quality,.estimate-details,.estimate-fact,.device-toggle,.feature-option,.advisor-message,.savings-card,.simple-chart,.pulse-card,.evolution-metric,.always-on-card,.workspace-meta,.chip,.mode-pill){
+  border-color:color-mix(in srgb,var(--household-accent) 54%,#557f91)!important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--household-accent) 5%,#f8fcfd),color-mix(in srgb,var(--household-accent-2) 3%,#e7f1f5))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.94),0 6px 15px rgba(27,70,93,.08)!important;
+}
+html[data-theme="light"] :is(.field,input,select,textarea,.table-wrap,.floating-device-picker,.device-picker,.steps .step){
+  border-color:color-mix(in srgb,var(--household-accent) 52%,#527d91)!important;
+}
+html[data-theme="light"] :is(.section-head,.workspace-card>header,.estimate-top){
+  border-color:color-mix(in srgb,var(--household-accent) 50%,#557f91)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--household-accent) 8%,#f7fbfd),color-mix(in srgb,var(--household-accent-2) 3%,#e8f2f6))!important;
+}
+html[data-theme="light"] :is(.advanced-nav button,.secondary,.ghost,.theme-toggle,.status-pill){
+  border-color:color-mix(in srgb,var(--household-accent) 52%,#4e7b91)!important;
+  background:linear-gradient(180deg,#f8fcfd,#e7f1f5)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.9),0 3px 9px rgba(32,77,100,.06)!important;
+}
+html[data-theme="light"] :is(.advanced-nav button.active,.primary){
+  border-color:var(--household-accent-line)!important;
+  background:linear-gradient(135deg,var(--household-accent),var(--household-accent-2))!important;
+  color:#fff!important;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--household-accent) 28%,rgba(31,79,103,.16))!important;
+  filter:saturate(1.08);
+}
 </style>
 </head>
 <body>
