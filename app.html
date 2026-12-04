@@ -1241,6 +1241,103 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
   #app .estimate-metrics .metric { padding-inline:6px; }
 }
 </style>
+
+<style id="k2e-light-professional-contrast">
+/* Professional light mode: phase-aware structure without flattening the interface into white. */
+html[data-theme="light"]{
+  --bg:#dceaf2;
+  --bg2:#edf5f8;
+  --panel:#f8fcfd;
+  --panel2:#e8f2f6;
+  --panel3:#dcecf3;
+  --text:#10283a;
+  --muted:#4e6a7d;
+  --line:#78a4b9;
+  --line2:#397b98;
+  --shadow:0 15px 34px rgba(25,72,96,.15);
+  --household-accent-soft:color-mix(in srgb,var(--household-accent) 16%,transparent);
+  --household-accent-line:color-mix(in srgb,var(--household-accent) 72%,#397b98);
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(circle at 88% 7%,color-mix(in srgb,var(--household-accent) 19%,transparent),transparent 29%),
+    radial-gradient(circle at 8% 18%,rgba(39,184,209,.11),transparent 25%),
+    linear-gradient(180deg,#dceaf2 0%,#edf5f8 46%,#d8e8f0 100%);
+}
+html[data-theme="light"] .app{isolation:isolate}
+html[data-theme="light"] :is(.topbar,.welcome-panel,.visual-panel,.surface-card,.workspace-shell,.workspace-card,.estimate-panel,.tools-nav-panel,.forecast-card,.timeline-card,.smart-hub-card,.goal-card){
+  border-color:var(--household-accent-line)!important;
+  border-width:1.5px!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--household-accent) 5%,#fbfdfe),#eef6f9)!important;
+  box-shadow:0 14px 30px rgba(31,79,103,.14),inset 0 1px rgba(255,255,255,.92),0 0 0 1px color-mix(in srgb,var(--household-accent) 9%,transparent)!important;
+}
+html[data-theme="light"] :is(.topbar,.welcome-panel,.visual-panel,.surface-card,.workspace-shell,.workspace-card,.estimate-panel){position:relative}
+html[data-theme="light"] :is(.welcome-panel,.visual-panel,.surface-card,.workspace-shell,.workspace-card,.estimate-panel)::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-1px;
+  left:22px;
+  width:min(34%,220px);
+  height:3px;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--household-accent),var(--household-accent-2));
+  box-shadow:0 0 9px color-mix(in srgb,var(--household-accent) 34%,transparent);
+  pointer-events:none;
+}
+html[data-theme="light"] :is(.welcome-panel,.visual-panel,.surface-card,.workspace-shell,.workspace-card,.estimate-panel)>*{position:relative;z-index:2}
+html[data-theme="light"] :is(.metric,.mini,.review-item,.review-devices,.estimate-quality,.estimate-details,.estimate-fact,.device-toggle,.feature-option,.advisor-message,.savings-card,.simple-chart,.pulse-card,.evolution-metric,.always-on-card,.workspace-meta,.chip,.mode-pill){
+  border-color:color-mix(in srgb,var(--household-accent) 58%,var(--line))!important;
+  border-width:1.25px!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--household-accent) 5%,#f8fcfd),#e8f2f6)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.9),0 6px 16px rgba(34,79,101,.08)!important;
+}
+html[data-theme="light"] :is(.field,input,select,textarea,.table-wrap,.floating-device-picker,.device-picker){
+  border-color:color-mix(in srgb,var(--household-accent) 52%,var(--line2))!important;
+}
+html[data-theme="light"] :is(input,select,textarea){
+  background:#f5fafc!important;
+  color:var(--text)!important;
+  box-shadow:inset 0 1px 2px rgba(36,79,101,.06);
+}
+html[data-theme="light"] :is(input,select,textarea):focus{
+  border-color:var(--household-accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--household-accent) 18%,transparent)!important;
+  outline:none;
+}
+html[data-theme="light"] :is(.advanced-nav button,.secondary,.ghost,.theme-toggle,.status-pill){
+  border-color:color-mix(in srgb,var(--household-accent) 58%,var(--line2))!important;
+  background:linear-gradient(180deg,#f8fcfd,#e4f0f5)!important;
+  color:#18384b!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.9),0 4px 12px rgba(32,77,100,.08);
+}
+html[data-theme="light"] :is(.advanced-nav button.active,.primary){
+  border-color:color-mix(in srgb,var(--household-accent) 76%,#245f78)!important;
+  box-shadow:0 7px 18px color-mix(in srgb,var(--household-accent) 17%,rgba(31,79,103,.12))!important;
+}
+html[data-theme="light"] :is(.section-head,.workspace-card>header,.estimate-top){
+  border-color:color-mix(in srgb,var(--household-accent) 48%,var(--line))!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--household-accent) 9%,#f7fbfd),rgba(232,242,246,.72))!important;
+}
+html[data-theme="light"] :is(.insight,.advisor-message){
+  border-left-color:var(--household-accent)!important;
+}
+html[data-theme="light"] :is(.feature-icon,.step b,.status-pill::before){
+  filter:saturate(1.12);
+}
+html[data-theme="light"] .visual-stage{
+  border-color:var(--household-accent-line)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 8px 22px rgba(32,78,101,.11)!important;
+}
+html[data-theme="light"] .steps .step{
+  border-color:color-mix(in srgb,var(--household-accent) 52%,var(--line))!important;
+  background:linear-gradient(180deg,#f8fcfd,#e6f1f5)!important;
+}
+html[data-theme="light"] table :is(th,td){border-color:color-mix(in srgb,var(--household-accent) 34%,var(--line))!important}
+@media(max-width:700px){
+  html[data-theme="light"] :is(.welcome-panel,.visual-panel,.surface-card,.workspace-shell,.workspace-card,.estimate-panel)::before{left:14px;width:42%}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
