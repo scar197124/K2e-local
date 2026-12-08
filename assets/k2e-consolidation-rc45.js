@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const labels={pulse:'Home Pulse',whatif:'What-If',missions:'Missions',advisor:'K2E Advisor',timeline:'Timeline',smart:'Smart Hub',forecast:'Forecast',goals:'Goals',devices:'Devices'};
+const labels={pulse:'Home Pulse',whatif:'Device What-If',missions:'Missions',advisor:'K2E Advisor',timeline:'Timeline',smart:'Smart Hub',forecast:'Forecast',goals:'Goals',devices:'Devices'};
 const goal=()=>{try{return JSON.parse(localStorage.getItem('k2e-v2-goal')||'null')}catch{return null}};
 function tidy(){
   document.querySelectorAll('[data-adv-tab]').forEach(b=>{const k=b.dataset.advTab;if(labels[k])b.textContent=labels[k]});
@@ -18,7 +18,7 @@ function context(){
     const body=sec.querySelector('.scroll-body');
     if(!body||body.querySelector('.rc45-context'))return;
     const key=sec.dataset.advSection;
-    if(!['whatif','missions','advisor','smart','forecast','goals'].includes(key))return;
+    if(!['missions','advisor','smart','forecast','goals'].includes(key))return;
     const box=document.createElement('div');
     box.className='rc45-context';
     let text='This view uses the same local household model as the rest of K2E.';

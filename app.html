@@ -1188,7 +1188,7 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
 </style>
 <style>
 .compact-device-label { display:none; }
-@media (max-width:760px), (orientation:landscape) and (max-height:600px) and (max-width:1024px) {
+@media (max-width:1024px) {
   #app [data-adv-section="devices"] .mobile-scroll-cue { display:none!important; }
   #app [data-adv-section="devices"] .table-wrap { overflow-x:hidden!important; }
   #app [data-adv-section="devices"] table,
@@ -1230,10 +1230,8 @@ html[data-theme="light"] #app { --muted:#304b60; --text:#102638; }
 }
 #app .adv-section .workspace-card.has-scroll-more::after { visibility:visible; }
 #app .adv-section:not([data-adv-section="devices"]) .scroll-body { padding-bottom:12px!important; scroll-padding-bottom:12px; }
-#energyTools .advanced-nav > details { min-width:0; max-width:100%; }
-#energyTools .advanced-nav summary { border:1px solid var(--household-edge,var(--line)); border-radius:14px; padding:8px 12px; cursor:pointer; color:var(--text); }
-#energyTools .advanced-nav > details[open] { flex:1 0 100%; }
-#energyTools .secondary-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding-top:6px; }
+#energyTools .secondary-tools { flex:1 0 100%; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding-top:6px; }
+#energyTools .secondary-tools[hidden] { display:none; }
 #app .pulse-action button { margin-top:8px; }
 #app #monthlyCost { white-space:nowrap; font-size:clamp(1rem,5vw,2rem); }
 @media(max-width:430px) {
@@ -1429,6 +1427,399 @@ html[data-theme="light"] :is(.advanced-nav button.active,.primary){
   filter:saturate(1.08);
 }
 </style>
+<style>
+#app #energyTools .tools-nav-row {
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+}
+#app #workspaceTitle {
+  margin:0 0 8px; font-size:clamp(1.2rem,2vw,1.45rem);
+  line-height:1.15; text-align:center;
+}
+#app #energyTools .tools-nav-panel,
+#app #energyTools [data-adv-section="whatif"] .workspace-card > header {
+  background:color-mix(in srgb,var(--accent2) 20%,var(--panel))!important;
+  border:2px solid var(--household-edge,var(--accent2))!important;
+  border-radius:12px;
+  padding:9px 10px!important;
+}
+#app #workspaceTitle a { color:inherit; text-decoration:none; }
+#app #workspaceTitle a:is(:hover,:focus-visible) { text-decoration:underline; }
+#app #energyTools .advanced-nav {
+  display:flex!important; flex-wrap:wrap; width:auto!important; max-width:100%; min-width:0;
+  margin:0!important; justify-content:center!important; gap:6px;
+}
+#app #energyTools .advanced-nav button {
+  min-height:38px; max-width:100%; white-space:normal; font-size:.82rem!important;
+  padding:7px 10px; text-align:center;
+}
+#app #energyTools .advanced-nav :is(.more-tools-toggle.contains-active-tool,.secondary-tools button[aria-selected="true"]) {
+  border-color:var(--accent2)!important;
+  background:color-mix(in srgb,var(--accent2) 26%,var(--panel))!important;
+  color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--accent2)!important;
+}
+#app #energyTools .advanced-nav .secondary-tools button[aria-selected="true"]::before {
+  content:"";
+  display:inline-block;
+  flex:none;
+  width:7px;
+  height:7px;
+  margin-inline-end:6px;
+  border-radius:50%;
+  background:currentColor;
+}
+#app #energyTools .add-device-action {
+  width:auto!important; min-width:0!important; margin:0!important;
+  padding-inline:12px; white-space:nowrap;
+}
+#app #energyTools [data-adv-section="pulse"] .workspace-card > header {
+  background:transparent!important; border:0!important; border-radius:0!important;
+  box-shadow:none!important; justify-content:flex-start!important; align-items:flex-start!important;
+  padding:4px 10px 5px!important; text-align:left!important;
+}
+#app #energyTools [data-adv-section="pulse"] .workspace-card > header p {
+  margin:0!important; text-align:left!important; font-size:.86rem!important;
+}
+#app #energyTools [data-adv-section="pulse"] .pulse-hero {
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1fr);
+  background:transparent!important;
+}
+#app #energyTools [data-adv-section="pulse"] .pulse-hero > .pulse-card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-align:center;
+  padding:10px 12px;
+}
+#app #energyTools [data-adv-section="pulse"] .pulse-hero :is(h3,p,button) { margin:0; }
+#app #energyTools [data-adv-section="pulse"] .pulse-hero button { margin-top:auto; }
+#app #energyTools [data-adv-section="pulse"] .pulse-score-value {
+  display:flex;
+  gap:3px;
+  justify-content:center;
+  align-items:baseline;
+}
+#app #energyTools [data-adv-section="pulse"] .family-guidance {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:8px;
+}
+#app #energyTools [data-adv-section="pulse"] .family-guidance > .guidance-card {
+  display:grid;
+  align-content:start;
+  gap:4px;
+  min-width:0;
+  padding:9px 12px;
+  border:1px solid var(--household-edge,var(--line));
+  border-radius:12px;
+  text-align:center;
+}
+#app #energyTools [data-adv-section="pulse"] .family-guidance p { margin:0; }
+#app #energyTools [data-adv-section="pulse"] :is(#rc41PulseTimeline,.rc44-pulse-goal) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+#app #energyTools [data-adv-section="pulse"] :is(#rc41PulseTimeline,.rc44-pulse-goal) > :is(span,p) {
+  margin:0;
+}
+@media (max-width:760px) {
+  #app #energyTools [data-adv-section="pulse"] :is(.pulse-hero,.family-guidance) {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+#app #energyTools [data-adv-section="devices"] .workspace-card > header {
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+#app #energyTools [data-adv-section="devices"] .workspace-card > header :is(h2,p) {
+  margin-inline:auto;
+  text-align:center;
+}
+@media (min-width:900px) {
+  #app #energyTools [data-adv-section="devices"] .workspace-card > header {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);
+  }
+  #app #energyTools [data-adv-section="devices"] .workspace-card > header > div { grid-column:2; }
+  #app #energyTools [data-adv-section="devices"] .workspace-card > header .card-count {
+    justify-self:end;
+    margin-inline:0!important;
+  }
+}
+#app #energyTools [data-adv-section="whatif"] .workspace-card > header {
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+#app #energyTools [data-adv-section="whatif"] .workspace-card > header h2 {
+  margin:0; font-size:clamp(1.15rem,2vw,1.35rem);
+}
+#app #energyTools [data-adv-section="whatif"] .workspace-card > header p {
+  margin:4px auto 0; color:var(--text); text-align:center;
+}
+#app #energyTools :is([data-adv-section="smart"],[data-adv-section="advisor"]) {
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+#app #energyTools :is([data-adv-section="smart"],[data-adv-section="advisor"]) .workspace-card > header,
+#app #energyTools .advisor-cockpit-head {
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+#app #energyTools :is([data-adv-section="smart"],[data-adv-section="advisor"]) .workspace-card > header :is(h2,p) {
+  margin-inline:auto;
+  text-align:center;
+}
+#app #energyTools :is([data-adv-section="smart"],[data-adv-section="advisor"]) .rc45-context,
+#app #energyTools :is(.advisor-handoffs,.rc42-actions,.rc42-device-head) {
+  justify-content:center;
+}
+#app #energyTools :is(.advisor-question,.rc42-form input,.rc42-form select) { text-align:center; }
+#app #energyTools .rc42-form select { text-align-last:center; }
+#app #energyTools .rc42-form label { min-width:0; }
+#app #energyTools .rc42-device-head { flex-wrap:wrap; }
+#app #energyTools .rc42-actions { padding-right:0; }
+#app #energyTools .rc42-device:is(.rc43-rank-1,.rc43-rank-2)::before {
+  position:static;
+  display:block;
+  margin-bottom:5px;
+}
+#app #energyTools .advisor-workspace .advisor-action-label {
+  border-left:0;
+  padding-left:0;
+}
+#app #energyTools .smart-access-body ul {
+  list-style-position:inside;
+  padding-inline-start:0;
+}
+#app #energyTools .advanced-nav:has(>.secondary-tools:not([hidden])) { flex-basis:100%; }
+#app #energyTools .advanced-nav .add-device-action { font-size:inherit!important; }
+#app #energyTools:has(> :is([data-adv-section="devices"],[data-adv-section="advisor"],[data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="missions"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"],[data-adv-section="smart"]).active) {
+  background:var(--workspace-header-surface)!important;
+  border:2px solid var(--household-edge,var(--accent2))!important;
+  border-radius:12px;
+}
+#app #energyTools:has(> :is([data-adv-section="devices"],[data-adv-section="advisor"],[data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="missions"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"],[data-adv-section="smart"]).active) > .tools-nav-panel,
+#app #energyTools > :is([data-adv-section="devices"],[data-adv-section="advisor"],[data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="missions"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"],[data-adv-section="smart"]) .workspace-card,
+#app #energyTools > :is([data-adv-section="devices"],[data-adv-section="advisor"],[data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="missions"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"],[data-adv-section="smart"]) .workspace-card > header {
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#app #energyTools > :is([data-adv-section="devices"],[data-adv-section="advisor"],[data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="missions"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"],[data-adv-section="smart"]).active { margin-top:0!important; }
+#app #energyTools > :is([data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"]) .workspace-card > header {
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:6px;
+}
+#app #energyTools > :is([data-adv-section="goals"],[data-adv-section="forecast"],[data-adv-section="timeline"],[data-adv-section="rates"],[data-adv-section="reports"]) .workspace-card > header :is(h2,p) {
+  margin-inline:auto;
+  text-align:center;
+}
+#app .workspace-shell:has(:is([data-adv-section="timeline"],[data-adv-section="rates"]).active),
+#app #energyTools > :is([data-adv-section="timeline"],[data-adv-section="rates"]) .workspace-card {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#app #energyTools > :is([data-adv-section="timeline"],[data-adv-section="rates"]) .scroll-body {
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="timeline"] .scroll-body {
+  max-height:420px!important;
+}
+#app #energyTools > :is([data-adv-section="timeline"],[data-adv-section="rates"]) .workspace-card:not(.has-scroll-more)::after {
+  display:none;
+}
+#app #energyTools .timeline-actions {
+  justify-content:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+#app #energyTools .timeline-actions .field {
+  min-width:0;
+  flex:0 1 12rem;
+}
+#app #energyTools .timeline-summary {
+  gap:8px;
+  margin-bottom:8px;
+}
+#app #energyTools .timeline-summary > div,
+#app #energyTools :is(.timeline-row,.timeline-trend,.timeline-empty) { padding:8px 10px; }
+#app #energyTools .timeline-trend { margin-top:8px; }
+#app #energyTools > [data-adv-section="rates"] .field-grid {
+  max-width:52rem;
+  margin-inline:auto;
+}
+#app #energyTools > [data-adv-section="rates"] :is(.field input,.metric) { text-align:center; }
+#app #energyTools > [data-adv-section="rates"] .metric {
+  justify-content:center;
+  margin-inline:auto;
+}
+#app #energyTools > [data-adv-section="reports"] :is(.scroll-body > h3,.backup-panel) {
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="reports"] .backup-panel p { margin-inline:auto; }
+#app #energyTools > [data-adv-section="reports"] :is(.backup-actions,.scroll-body > .actions) {
+  justify-content:center;
+}
+#app #energyTools > [data-adv-section="missions"] :is(.scroll-body, .workspace-card > header) {
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="missions"] .workspace-card > header {
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+#app #energyTools > [data-adv-section="missions"] .workspace-card > header :is(h2,p) {
+  margin-inline:auto;
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="missions"] :is(.rc45-context,.compact-actions) {
+  justify-content:center;
+}
+#app #energyTools > [data-adv-section="missions"] :is(.mission-progress,.mission-list) {
+  width:min(100%,38rem);
+  margin-inline:auto;
+}
+#app #energyTools > [data-adv-section="missions"] .mission-progress {
+  flex-direction:column;
+  gap:3px;
+}
+#app #energyTools > [data-adv-section="missions"] .mission-item {
+  grid-template-columns:minmax(4.5rem,1fr) minmax(0,4fr) minmax(4.5rem,1fr);
+  align-items:center;
+  gap:6px;
+  padding:9px 10px;
+}
+#app #energyTools > [data-adv-section="missions"] .mission-item input { justify-self:center; }
+#app #energyTools > [data-adv-section="missions"] .mission-impact { white-space:normal; }
+@media (max-width:600px) {
+  #app #energyTools > [data-adv-section="missions"] .mission-item {
+    grid-template-columns:24px minmax(0,1fr) 24px;
+  }
+  #app #energyTools > [data-adv-section="missions"] .mission-impact {
+    grid-column:2;
+  }
+}
+#app #energyTools > [data-adv-section="goals"] .scroll-body {
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="goals"] :is(.rc45-context,.rc44-actions) {
+  justify-content:center;
+}
+#app #energyTools > [data-adv-section="goals"] .rc44-form {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+#app #energyTools > [data-adv-section="goals"] .rc44-form label {
+  flex:0 1 10rem;
+  min-width:0;
+}
+#app #energyTools > [data-adv-section="goals"] .rc44-form input {
+  width:100%;
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="goals"] .rc44-form select {
+  text-align-last:center;
+}
+#app #energyTools > [data-adv-section="goals"] .rc44-plan-item {
+  grid-template-columns:minmax(3.5rem,1fr) minmax(0,5fr) minmax(3.5rem,1fr);
+  justify-items:center;
+}
+@media (max-width:600px) {
+  #app #energyTools > [data-adv-section="goals"] .rc44-plan-item {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #app #energyTools > [data-adv-section="goals"] .rc44-save { grid-column:auto; }
+}
+#app #energyTools > [data-adv-section="forecast"] .scroll-body {
+  text-align:center;
+}
+#app #energyTools > [data-adv-section="forecast"] :is(.rc45-context,.forecast-actions) {
+  justify-content:center;
+}
+#app #energyTools > [data-adv-section="forecast"] .forecast-controls {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+#app #energyTools > [data-adv-section="forecast"] .forecast-controls .field {
+  flex:0 1 16rem;
+  min-width:0;
+}
+#app #energyTools #seasonCustomWrap[hidden] { display:none; }
+#app #energyTools #seasonMode { text-align-last:center; }
+#app #energyTools #seasonCustom { text-align:center; }
+
+#app #energyTools {
+  --workspace-header-surface:color-mix(in srgb,var(--accent2) 20%,var(--panel));
+  --workspace-header-divider:color-mix(in srgb,var(--household-accent,var(--accent2)) 67%,var(--text));
+}
+#app #energyTools > .adv-section:not([data-adv-section="devices"]) .workspace-card > .scroll-body {
+  border-block-start:2px solid transparent;
+  box-shadow:inset 0 2px 0 var(--workspace-header-divider)!important;
+}
+#app #energyTools > [data-adv-section="devices"] .scroll-body.tall {
+  padding-top:0!important;
+  background:var(--workspace-header-surface)!important;
+}
+#app #energyTools > [data-adv-section="devices"] .table-wrap {
+  border:0!important;
+  border-radius:0;
+}
+#app #energyTools > [data-adv-section="devices"] .table-wrap thead th {
+  background:var(--workspace-header-surface)!important;
+  box-shadow:inset 0 -2px 0 var(--workspace-header-divider)!important;
+}
+@media (max-width:1024px) {
+  #app #energyTools > [data-adv-section="devices"] .table-wrap thead {
+    display:block;
+    position:sticky;
+    top:0;
+    z-index:5;
+    width:auto;
+    height:auto;
+    overflow:visible;
+    clip-path:none;
+  }
+  #app #energyTools > [data-adv-section="devices"] .table-wrap thead tr {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(70px,1fr));
+    padding:4px 0 6px;
+    background:var(--workspace-header-surface);
+    box-shadow:inset 0 -2px 0 var(--workspace-header-divider);
+  }
+  #app #energyTools > [data-adv-section="devices"] .table-wrap thead th {
+    position:static;
+    width:auto!important;
+    padding:4px 2px;
+    border:0;
+    box-shadow:none!important;
+    text-align:center;
+    font-size:.75rem!important;
+    line-height:1.2;
+  }
+  #app #energyTools > [data-adv-section="devices"] .table-wrap thead th:last-child {
+    display:none;
+  }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1595,15 +1986,11 @@ html[data-theme="light"] :is(.advanced-nav button.active,.primary){
 </div>
 
 <section class="workspace-shell">
-  <div class="workspace-header">
-    <div>
-      <span class="section-kicker">Detailed workspace</span>
-      <h2><a id="workspaceEntry" href="#energyTools">Go deeper only when you need to</a></h2>
-      <p>Review your next step, edit devices, or test a change.</p>
-    </div>
-  </div>
-<section class="tools-grid tools-shell" id="energyTools" aria-label="Energy tools">
-  <div class="panel tools-nav-panel"><div class="tools-nav-row"><div class="advanced-nav" role="tablist" aria-label="Energy tools">
+<section class="tools-grid tools-shell" id="energyTools" aria-labelledby="workspaceTitle">
+  <div class="panel tools-nav-panel">
+    <h2 id="workspaceTitle"><a id="workspaceEntry" href="#energyTools">Detail Workspace</a></h2>
+    <div class="tools-nav-row">
+      <div class="advanced-nav" role="tablist" aria-label="Energy tools">
     <button class="active" data-adv-tab="devices" type="button" role="tab" aria-selected="true">Device controls <span class="tab-count" id="deviceTabCount">0</span></button>
     <button data-adv-tab="smart" type="button" role="tab" aria-selected="false">Smart home</button>
     <button data-adv-tab="advisor" type="button" role="tab" aria-selected="false">K2E Advisor</button>
@@ -1612,9 +1999,9 @@ html[data-theme="light"] :is(.advanced-nav button.active,.primary){
   </div><button class="primary add-device-action" id="addDevice" type="button" aria-expanded="false" aria-controls="devicePicker">+ Add device</button></div>
   <div class="device-picker floating-device-picker" id="devicePicker" hidden><div><strong>Add a device preset</strong><p>Choose a common device. K2E fills in typical planning values that you can edit afterward.</p></div><div class="picker-grid"><div class="field"><label for="devicePresetSelect">Device</label><select id="devicePresetSelect"></select></div><div class="preset-preview" id="devicePresetPreview"><span>Select a device to see its typical wattage and runtime.</span></div></div><div class="actions compact-actions"><button class="ghost" id="cancelAddDevice" type="button">Cancel</button><button class="primary" id="confirmAddDevice" type="button">Add selected device</button></div></div></div>
 
-  <div class="adv-section active" data-adv-section="devices"><article class="workspace-card"><header><div><h2>Detailed device controls</h2><p>Edit wattage, runtime, quantity, and duty cycle when you want more precision.</p></div><span class="card-count" id="deviceCount">0 devices</span></header><div class="scroll-body tall"><div class="mobile-scroll-cue" aria-hidden="true">Swipe sideways to edit more device details.</div><div class="table-wrap"><table><thead><tr><th>Device</th><th>Watts <small>W</small></th><th>Hours/day <small>h/day</small></th><th>Qty <small>count</small></th><th>Duty <small>%</small></th><th>Monthly <small>kWh/mo</small></th><th></th></tr></thead><tbody id="deviceTable"></tbody></table></div></div></article></div>
+  <div class="adv-section active" data-adv-section="devices"><article class="workspace-card"><header><div><h2>Detailed device controls</h2><p>Edit wattage, runtime, quantity, and duty cycle when you want more precision.</p></div><span class="card-count" id="deviceCount">0 devices</span></header><div class="scroll-body tall"><div class="mobile-scroll-cue" aria-hidden="true">Swipe sideways to edit more device details.</div><div class="table-wrap"><table><thead><tr><th scope="col">Device</th><th scope="col">Watts <small>W</small></th><th scope="col">Hours/day <small>h/day</small></th><th scope="col">Quantity</th><th scope="col">Duty cycle <small>%</small></th><th scope="col">Monthly <small>kWh/mo</small></th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="deviceTable"></tbody></table></div></div></article></div>
 
-  <div class="adv-section" data-adv-section="smart"><article class="workspace-card"><header><div><h2>Smart-home planning</h2><p>Manual planning works on its own. Smart connections are optional and separate from control.</p></div><span class="mode-pill">Manual first</span></header><div class="scroll-body"><div class="smart-connect-panel" aria-label="Smart home connection status"><div class="smart-connect-main"><div class="smart-connect-kicker"><span class="smart-status-chip" id="smartConnectionStatus">Not connected</span></div><strong>K2E is using your manual household setup.</strong><p>Connect compatible services later to improve permitted device insights. Your current plan remains fully usable without a connection.</p><p class="smart-trust-line">Connection does not enable control.</p></div><div class="smart-connect-actions"><button class="primary" id="smartConnectInsights" type="button" aria-describedby="smartConnectNote">Connect for Smart Insights</button><button class="ghost" id="smartEnableControls" type="button" hidden>Enable controls</button><div class="smart-connect-note" id="smartConnectNote">No provider connection is enabled in this local release.</div></div></div><details class="smart-access-details"><summary>What K2E can access</summary><div class="smart-access-body"><strong>Only information you explicitly permit.</strong><ul><li>Manual mode: only the household and device information you enter into K2E.</li><li>Smart Insights: future compatible connections may read approved device status or usage data.</li><li>Controls: kept separate and never enabled simply because Insights are connected.</li><li>Disconnecting should return K2E to manual estimates without deleting your household device list.</li></ul></div></details><div class="smart-summary-grid" aria-label="Smart home opportunities"><div class="smart-summary smart-opportunity"><span>Best opportunity</span><strong id="smartOpportunityTitle">Build your household first</strong><p id="smartOpportunityText">K2E will identify the device category most likely to benefit from scheduling or automation.</p></div><div class="smart-summary smart-always"><span>Always-on watch</span><strong id="smartAlwaysTitle">Check continuous loads</strong><p id="smartAlwaysText">Always-on devices will be summarized here.</p></div><div class="smart-summary smart-schedule"><span>Schedule potential</span><strong id="smartScheduleTitle">Review routines</strong><p id="smartScheduleText">K2E will flag devices whose runtime may benefit from a schedule.</p></div></div><div class="smart-scenario-label">Optional planning scenarios — these do not control real devices</div><div class="feature-grid"><label class="feature-option smart-scenario-card" id="smartThermostatCard"><strong>Smart thermostat</strong><p>Model temperature scheduling against heating and cooling devices already in this household.</p><input id="smartThermostat" type="checkbox"><div class="smart-scenario-meta"><span class="smart-scenario-state" id="smartThermostatState">Off</span><span class="smart-scenario-impact" id="smartThermostatImpact">No climate load modeled</span></div></label><label class="feature-option smart-scenario-card" id="smartPlugsCard"><strong>Smart plugs</strong><p>Model reduced idle runtime only for suitable entertainment, office, and charging devices.</p><input id="smartPlugs" type="checkbox"><div class="smart-scenario-meta"><span class="smart-scenario-state" id="smartPlugsState">Off</span><span class="smart-scenario-impact" id="smartPlugsImpact">No eligible plug load modeled</span></div></label><label class="feature-option smart-scenario-card" id="smartLightsCard"><strong>Smart lighting</strong><p>Model schedules and occupancy-based control only against lighting already in the household.</p><input id="smartLights" type="checkbox"><div class="smart-scenario-meta"><span class="smart-scenario-state" id="smartLightsState">Off</span><span class="smart-scenario-impact" id="smartLightsImpact">No lighting load modeled</span></div></label><div class="feature-option"><strong>Planning impact</strong><p>Selected options are hypothetical planning scenarios, not commands or guaranteed savings.</p><div class="smart-impact-grid"><div class="smart-impact-card"><span>Optimized estimate</span><strong id="optimizedKwh">0 kWh</strong></div><div class="smart-impact-card"><span>Modeled monthly savings</span><strong id="smartSavings">0 kWh · $0.00</strong></div></div><p class="smart-impact-note">K2E applies the existing planning reductions only to matching device loads: thermostat 8%, plugs 3%, lighting 4%.</p></div></div><div class="family-guidance"><div class="guidance-card guidance-why"><span>Why it matters</span><strong id="smartWhyTitle">Automation should target waste, not everything</strong><p id="smartWhyText">K2E will explain which loads are most worth scheduling or controlling.</p></div><div class="guidance-card guidance-next"><span>Next action</span><strong id="smartNextTitle">Build your household first</strong><p id="smartNextText">Add or review devices, then K2E will suggest the most useful smart-home check.</p></div></div></div></article></div>
+  <div class="adv-section" data-adv-section="smart"><article class="workspace-card"><header><div><h2>Smart Hub</h2><p>Manual planning works on its own. Smart connections are optional and separate from control.</p></div><span class="mode-pill">Manual first</span></header><div class="scroll-body"><div class="smart-connect-panel" aria-label="Smart home connection status"><div class="smart-connect-main"><div class="smart-connect-kicker"><span class="smart-status-chip" id="smartConnectionStatus">Not connected</span></div><strong>K2E is using your manual household setup.</strong><p>Connect compatible services later to improve permitted device insights. Your current plan remains fully usable without a connection.</p><p class="smart-trust-line">Connection does not enable control.</p></div><div class="smart-connect-actions"><button class="primary" id="smartConnectInsights" type="button" aria-describedby="smartConnectNote">Connect for Smart Insights</button><button class="ghost" id="smartEnableControls" type="button" hidden>Enable controls</button><div class="smart-connect-note" id="smartConnectNote">No provider connection is enabled in this local release.</div></div></div><details class="smart-access-details"><summary>What K2E can access</summary><div class="smart-access-body"><strong>Only information you explicitly permit.</strong><ul><li>Manual mode: only the household and device information you enter into K2E.</li><li>Smart Insights: future compatible connections may read approved device status or usage data.</li><li>Controls: kept separate and never enabled simply because Insights are connected.</li><li>Disconnecting should return K2E to manual estimates without deleting your household device list.</li></ul></div></details><div class="smart-summary-grid" aria-label="Smart home opportunities"><div class="smart-summary smart-opportunity"><span>Best opportunity</span><strong id="smartOpportunityTitle">Build your household first</strong><p id="smartOpportunityText">K2E will identify the device category most likely to benefit from scheduling or automation.</p></div><div class="smart-summary smart-always"><span>Always-on watch</span><strong id="smartAlwaysTitle">Check continuous loads</strong><p id="smartAlwaysText">Always-on devices will be summarized here.</p></div><div class="smart-summary smart-schedule"><span>Schedule potential</span><strong id="smartScheduleTitle">Review routines</strong><p id="smartScheduleText">K2E will flag devices whose runtime may benefit from a schedule.</p></div></div><div class="smart-scenario-label">Optional planning scenarios — these do not control real devices</div><div class="feature-grid"><label class="feature-option smart-scenario-card" id="smartThermostatCard"><strong>Smart thermostat</strong><p>Model temperature scheduling against heating and cooling devices already in this household.</p><input id="smartThermostat" type="checkbox"><div class="smart-scenario-meta"><span class="smart-scenario-state" id="smartThermostatState">Off</span><span class="smart-scenario-impact" id="smartThermostatImpact">No climate load modeled</span></div></label><label class="feature-option smart-scenario-card" id="smartPlugsCard"><strong>Smart plugs</strong><p>Model reduced idle runtime only for suitable entertainment, office, and charging devices.</p><input id="smartPlugs" type="checkbox"><div class="smart-scenario-meta"><span class="smart-scenario-state" id="smartPlugsState">Off</span><span class="smart-scenario-impact" id="smartPlugsImpact">No eligible plug load modeled</span></div></label><label class="feature-option smart-scenario-card" id="smartLightsCard"><strong>Smart lighting</strong><p>Model schedules and occupancy-based control only against lighting already in the household.</p><input id="smartLights" type="checkbox"><div class="smart-scenario-meta"><span class="smart-scenario-state" id="smartLightsState">Off</span><span class="smart-scenario-impact" id="smartLightsImpact">No lighting load modeled</span></div></label><div class="feature-option"><strong>Planning impact</strong><p>Selected options are hypothetical planning scenarios, not commands or guaranteed savings.</p><div class="smart-impact-grid"><div class="smart-impact-card"><span>Optimized estimate</span><strong id="optimizedKwh">0 kWh</strong></div><div class="smart-impact-card"><span>Modeled monthly savings</span><strong id="smartSavings">0 kWh · $0.00</strong></div></div><p class="smart-impact-note">K2E applies the existing planning reductions only to matching device loads: thermostat 8%, plugs 3%, lighting 4%.</p></div></div><div class="family-guidance"><div class="guidance-card guidance-why"><span>Why it matters</span><strong id="smartWhyTitle">Automation should target waste, not everything</strong><p id="smartWhyText">K2E will explain which loads are most worth scheduling or controlling.</p></div><div class="guidance-card guidance-next"><span>Next action</span><strong id="smartNextTitle">Build your household first</strong><p id="smartNextText">Add or review devices, then K2E will suggest the most useful smart-home check.</p></div></div></div></article></div>
 
   <div class="adv-section" data-adv-section="advisor"><article class="workspace-card advisor-workspace"><header><div><h2>K2E Advisor</h2><p>Private, plain-language guidance generated from the household values already in K2E.</p></div><span class="mode-pill advisor-local-pill">Local • Private</span></header><div class="scroll-body"><section class="advisor-answer" aria-labelledby="advisorReviewTitle">
     <span>Recommended check</span>
@@ -2100,6 +2487,24 @@ chooseBackup.addEventListener('click',()=>backupFile.click());
 backupFile.addEventListener('change',async()=>{pendingBackup=null;confirmRestore.hidden=true;const file=backupFile.files&&backupFile.files[0];if(!file)return;try{if(file.size===0)throw new Error('This backup file is empty.');if(file.size>BACKUP_MAX_BYTES)throw new Error('This backup is larger than 2 MB and was not opened.');const data=JSON.parse(await file.text());validateBackup(data);pendingBackup=data;const date=data.createdAt?new Date(data.createdAt).toLocaleString('en-CA'):'date unavailable';setBackupStatus(`Ready to restore ${file.name} (${date}). Restoring will replace the current K2E household data. Nothing has changed yet.`,'success');confirmRestore.hidden=false}catch(err){setBackupStatus(err.message||'This backup could not be read.','error');backupFile.value=''}});
 confirmRestore.addEventListener('click',()=>{if(!pendingBackup)return;const rollback=localBackupStorage();try{const entries=validateBackup(pendingBackup);BACKUP_KEYS.forEach(key=>localStorage.removeItem(key));entries.forEach(([key,value])=>localStorage.setItem(key,value));setBackupStatus('Backup restored. Reloading K2E…','success');confirmRestore.hidden=true;setTimeout(()=>location.reload(),350)}catch(err){BACKUP_KEYS.forEach(key=>localStorage.removeItem(key));Object.entries(rollback).forEach(([key,value])=>localStorage.setItem(key,value));setBackupStatus(`${err.message||'Restore failed.'} Your previous household data was kept.`,'error')}});
 downloadReport.addEventListener('click',()=>{const list=sorted(),kwh=total(),text=[`K2E Home Energy Summary`,`Household: ${homeName(state.home)}`,`Sleeping rooms: ${state.bedrooms||'Not selected'}`,`People: ${state.people}`,`Monthly energy: ${kwh.toFixed(1)} kWh`,`Estimated cost: ${money(kwh*state.rate)}`,`Largest loads: ${list.slice(0,3).map(x=>x.name).join(', ')||'None'}`].join('\n');const blob=new Blob([text],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='K2E-summary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
+energyTools.addEventListener('click', event => {
+  const openAdvisor = event.target.closest('#pulseOpenAdvisor');
+  if (!openAdvisor) return;
+  advisorDeviceId = openAdvisor.dataset.device;
+  renderAdvisorReview(sorted(), total());
+  energyTools.querySelector('[data-adv-tab="advisor"]').click();
+  const title = document.getElementById('advisorReviewTitle');
+  title.scrollIntoView({block:'nearest'});
+  title.focus({preventScroll:true});
+});
+const advisorReviewDevice = document.getElementById('advisorReviewDevice');
+advisorReviewDevice.addEventListener('click', () => {
+  activateEnergyTool('devices');
+  const row = deviceTable.querySelector(`tr[data-id="${CSS.escape(advisorReviewDevice.dataset.device)}"]`);
+  const field = row?.querySelector(`input[data-key="${advisorReviewDevice.dataset.field}"]`);
+  field?.scrollIntoView({block:'center'});
+  field?.focus({preventScroll:true});
+});
 setTheme(state.theme);render();updateShellClock();setInterval(updateShellClock,60000);setSidebarActive(state.step===1?'setup':'estimate');
 })();
 </script>
@@ -2135,34 +2540,51 @@ document.addEventListener('DOMContentLoaded',()=>{
   const nav=document.querySelector('.advanced-nav');
   const primary=['pulse','devices','whatif'];
   primary.forEach(key=>nav.append(nav.querySelector(`[data-adv-tab="${key}"]`)));
-  const more=document.createElement('details');
-  const summary=document.createElement('summary');
-  summary.textContent='More tools';
+  const more=document.createElement('button');
+  more.type='button';
+  more.className='more-tools-toggle';
+  more.textContent='More Tools and Advice';
+  more.setAttribute('aria-expanded','false');
+  more.setAttribute('aria-controls','secondaryTools');
   const extras=document.createElement('div');
+  extras.id='secondaryTools';
   extras.className='secondary-tools';
+  extras.hidden=true;
   nav.querySelectorAll('[data-adv-tab]').forEach(button=>{
     if(!primary.includes(button.dataset.advTab)) extras.append(button);
   });
-  more.append(summary,extras);
-  nav.append(more);
+  nav.append(more,document.getElementById('addDevice'),extras);
 
-  const reviewDevice = document.getElementById('advisorReviewDevice');
-  document.getElementById('pulseOpenAdvisor').addEventListener('click', event => {
-    advisorDeviceId = event.currentTarget.dataset.device;
-    const list = sorted();
-    renderAdvisorReview(list, total());
-    more.open = true;
-    activateEnergyTool('advisor');
-    const title = document.getElementById('advisorReviewTitle');
-    title.scrollIntoView({block:'nearest'});
-    title.focus({preventScroll:true});
+  const setMoreToolsOpen = open => {
+    extras.hidden = !open;
+    more.setAttribute('aria-expanded', String(open));
+  };
+  more.addEventListener('click', () => setMoreToolsOpen(extras.hidden));
+
+  const syncMoreTools = () => {
+    const activeTool = extras.querySelector('[aria-selected="true"]');
+    more.classList.toggle('contains-active-tool', Boolean(activeTool));
+    more.setAttribute('aria-label', activeTool
+      ? 'More Tools and Advice, current view: ' + activeTool.textContent.trim()
+      : 'More Tools and Advice');
+  };
+  const tabState = new MutationObserver(syncMoreTools);
+  tabState.observe(nav, {subtree:true, attributes:true, attributeFilter:['aria-selected']});
+  extras.addEventListener('click', event => {
+    if (!event.target.closest('[data-adv-tab]')) return;
+    if (!extras.hidden) {
+      setMoreToolsOpen(false);
+      more.focus({preventScroll:true});
+    }
   });
-  reviewDevice.addEventListener('click', () => {
-    activateEnergyTool('devices');
-    const row = deviceTable.querySelector(`tr[data-id="${CSS.escape(reviewDevice.dataset.device)}"]`);
-    const field = row?.querySelector(`input[data-key="${reviewDevice.dataset.field}"]`);
-    field?.scrollIntoView({block:'center'});
-    field?.focus({preventScroll:true});
+  syncMoreTools();
+
+  document.getElementById('pulseReviewDevice').addEventListener('click',event=>{
+    const deviceId=event.currentTarget.dataset.device;
+    nav.querySelector('[data-adv-tab="devices"]').click();
+    const runtime=document.querySelector(`#deviceTable tr[data-id="${CSS.escape(deviceId)}"] input[data-key="h"]`);
+    runtime?.scrollIntoView({block:'center'});
+    runtime?.focus({preventScroll:true});
   });
   document.getElementById('pulseShowAlways').addEventListener('click',()=>{
     const list=document.querySelector('.always-devices-scroll');

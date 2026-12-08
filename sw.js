@@ -1,4 +1,4 @@
-const CACHE_NAME = 'k2e-local-v2.0.0-rc.45-advisor-handoff-20261203';
+const CACHE_NAME = 'k2e-local-v2.0.0-rc.45-workspace-polish-20261208';
 const APP_SHELL = [
   './','./index.html','./app.html','./manifest.json','./robots.txt','./sitemap.xml',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
