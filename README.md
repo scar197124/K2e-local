@@ -15,7 +15,7 @@ K2E Local is a local-first household energy simulator for planning electricity u
 ## How to use K2E
 
 1. **Set up your home.** Choose Apartment, Townhouse, House, or Custom. Enter the household details and electricity rate you know.
-2. **Review your estimate.** Check the modeled monthly electricity use and cost.
+2. **Select View estimate.** Estimate Snapshot shows modeled monthly use and cost, daily averages, the rate used, and the biggest energy users.
 3. **Open Home Pulse.** See which device has the largest modeled load and choose **Review in K2E Advisor**.
 4. **Check that device.** K2E Advisor shows the estimated monthly use and cost, explains its share of household usage, and opens the relevant field in Device Controls. If a freezer is modeled at 24 hours/day, for example, the Advisor takes you to its duty cycle so you can check how much of that time it draws the entered wattage.
 
@@ -134,7 +134,9 @@ The site social metadata uses this share preview. The README displays the house 
 ## Interface notes
 
 - **Front door:** the landing page uses the approved K2E Local home-energy visual with matching dark and light treatments.
-- **Inside K2E:** the household setup, estimate snapshot, K2E Insights, and detailed workspace now share one visual language.
+- **Estimate Snapshot:** On two-column layouts, the existing estimate cards expand to use the space alongside Household setup. On phones, the cards keep their compact spacing.
+- **Detail Workspace:** Home Pulse, Devices, and Device What-If are directly accessible. More Tools and Advice opens Smart Hub, Advisor, Timeline, Goal Mode, Forecast, Missions, Rates, and Reports. A highlighted divider separates each header from its controls.
+- **Household presets:** Apartment, Townhouse, House, and Custom have distinct icons. View estimate and Add device share the selected preset's accent and use black labels in both themes.
 - **Status vs. actions:** Runs locally, No account, and Private by design are informational status labels. Light/Dark mode and Start over are the primary header actions.
 - **Start over behavior:** the reset action remains hidden until a household has actually been started. One click clears the active K2E household/planning data while preserving the selected theme, returning Monthly energy and Estimated cost to zero until the user selects a home type or manually adds a device.
 

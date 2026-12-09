@@ -1879,6 +1879,34 @@ html[data-theme="light"] :is(.advanced-nav button.active,.primary){
   text-align:center;
 }
 </style>
+<style>
+/* Share the available height between existing estimate cards in two-column layouts. */
+@media (min-width:1181px), (min-width:720px) and (hover:hover) and (pointer:fine) {
+  #app .main-grid > .estimate-panel {
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+  }
+  #app .estimate-panel .estimate-body {
+    flex:1 1 auto;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+  #app .estimate-panel :is(.estimate-metrics,.estimate-facts) { flex:1 0 auto; }
+  #app .estimate-panel :is(.estimate-metrics .metric,.estimate-fact) { align-content:center; }
+  #app .estimate-panel .simple-chart {
+    flex:2 0 auto;
+    display:flex;
+    flex-direction:column;
+  }
+  #app .estimate-panel .compact-bars {
+    flex:1 0 auto;
+    display:grid;
+    align-content:center;
+  }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
